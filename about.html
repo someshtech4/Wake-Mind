@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About WAKEMIND - We teach people how their brain works, not what to put inside it. Our story, our belief, and the mind behind the method.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="About WAKEMIND">
+  <meta property="og:description" content="We do not teach subjects. We teach people how their brain works.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://wakemind.in/about">
+  <title>About - WAKEMIND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --transition-theme: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease; }
+    [data-theme="dark"] { --bg-primary:#070710;--bg-secondary:#0e0e1a;--bg-card:#12121f;--bg-card-hover:#17172a;--text-primary:#f0f0f8;--text-secondary:rgba(240,240,248,0.55);--text-muted:rgba(240,240,248,0.3);--border:rgba(255,255,255,0.07);--border-hover:rgba(255,255,255,0.15);--accent-blue:#6366f1;--accent-pink:#ec4899;--accent-purple:#a855f7;--accent-green:#10b981;--nav-bg:rgba(7,7,16,0.88);--shadow:0 8px 40px rgba(0,0,0,0.4); }
+    [data-theme="light"] { --bg-primary:#fafaf8;--bg-secondary:#f0ede8;--bg-card:#ffffff;--bg-card-hover:#f8f6f2;--text-primary:#0f0f1a;--text-secondary:rgba(15,15,26,0.6);--text-muted:rgba(15,15,26,0.35);--border:rgba(15,15,26,0.08);--border-hover:rgba(15,15,26,0.18);--accent-blue:#4f46e5;--accent-pink:#db2777;--accent-purple:#9333ea;--accent-green:#059669;--nav-bg:rgba(250,250,248,0.92);--shadow:0 8px 40px rgba(0,0,0,0.08); }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;font-size:16px}
+    @media(max-width:1024px){html{font-size:15px}}
+    @media(max-width:768px){html{font-size:14px}}
+    body{font-family:'Outfit',sans-serif;background:var(--bg-primary);color:var(--text-primary);overflow-x:hidden;transition:var(--transition-theme);line-height:1.7}
+    a{text-decoration:none;color:inherit}ul{list-style:none}button{cursor:pointer;border:none;background:none;font-family:inherit}
+    .progress-bar{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,var(--accent-blue),var(--accent-purple),var(--accent-pink));z-index:2000;transition:width 0.1s linear}
+    .back-to-top{position:fixed;bottom:2rem;right:2rem;width:42px;height:42px;border-radius:50%;background:var(--text-primary);color:var(--bg-primary);display:flex;align-items:center;justify-content:center;font-size:1rem;opacity:0;transform:translateY(20px);transition:all 0.3s;z-index:500;box-shadow:var(--shadow)}
+    .back-to-top.visible{opacity:1;transform:translateY(0)}.back-to-top:hover{transform:translateY(-3px)}
+    .wa-float{position:fixed;bottom:2rem;left:2rem;z-index:500;width:50px;height:50px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.35);transition:transform 0.3s}
+    .wa-float:hover{transform:scale(1.1)}.wa-float svg{width:26px;height:26px;fill:white}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.1rem 4rem;background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;transition:var(--transition-theme);flex-direction:row;flex-wrap:nowrap;gap:1rem;height:64px}
+    .nav.scrolled{padding-top:0;padding-bottom:0;height:56px}
+    .nav-logo{font-family:'Unbounded',sans-serif;font-size:1.1rem;font-weight:900;background:linear-gradient(90deg,var(--accent-blue),var(--accent-pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;flex-shrink:0;white-space:nowrap}
+    .nav-links{display:flex;flex-direction:row;flex-wrap:nowrap;gap:1.8rem;align-items:center;flex-shrink:0}.nav-links a{font-size:0.875rem;font-weight:500;color:var(--text-secondary);transition:color 0.2s;position:relative}
+    .nav-links a::after { display: none; }
+    .nav-links a:hover{color:var(--text-primary)}.nav-links a:hover::after,.nav-links a.active{color:var(--text-primary)}
+    .nav-right{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:0.8rem;flex-shrink:0}
+    .theme-toggle{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);display:flex;align-items:center;justify-content:center;font-size:0.95rem;transition:all 0.3s}
+    .theme-toggle:hover{color:var(--text-primary);transform:rotate(20deg)}
+    .btn-nav{padding:0.55rem 1.3rem;background:var(--text-primary);color:var(--bg-primary);border-radius:100px;font-size:0.875rem;font-weight:600;transition:transform 0.2s}.btn-nav:hover{transform:scale(1.04)}
+    .hamburger{display:none;flex-direction:column;gap:5px;padding:4px}
+    .hamburger span{display:block;width:22px;height:2px;background:var(--text-primary);border-radius:2px;transition:all 0.3s}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}.hamburger.open span:nth-child(2){opacity:0}.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1.5rem 2rem;z-index:999;flex-direction:column;gap:1rem}
+    .mobile-menu.open{display:flex}.mobile-menu a{font-size:1rem;color:var(--text-secondary);padding:0.4rem 0;border-bottom:1px solid var(--border)}
+    .container{max-width:1100px;margin:0 auto;padding:0 4rem}
+    .section{padding:6rem 0}
+    .section-tag{font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);display:flex;align-items:center;gap:0.6rem;margin-bottom:1.2rem}
+    .section-tag::before{content:'';display:inline-block;width:20px;height:1px;background:var(--text-muted)}
+    .section-heading{font-family:'Unbounded',sans-serif;font-size:clamp(1.6rem,3vw,2.8rem);font-weight:900;line-height:1.1;letter-spacing:-0.03em;margin-bottom:1.2rem}
+    .section-sub{font-size:0.9375rem;color:var(--text-secondary);line-height:1.8;max-width:55ch}
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,change 0.7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+    .reveal-left{opacity:0;transform:translateX(-30px);transition:opacity 0.7s ease,change 0.7s ease}.reveal-left.visible{opacity:1;transform:translateX(0)}
+    .reveal-right{opacity:0;transform:translateX(30px);transition:opacity 0.7s ease,change 0.7s ease}.reveal-right.visible{opacity:1;transform:translateX(0)}
+    .delay-1{transition-delay:0.1s}.delay-2{transition-delay:0.2s}.delay-3{transition-delay:0.3s}.delay-4{transition-delay:0.4s}
+    .btn-primary{display:inline-flex;align-items:center;gap:0.5rem;padding:0.8rem 1.8rem;background:var(--text-primary);color:var(--bg-primary);border-radius:100px;font-size:0.9375rem;font-weight:600;transition:transform 0.2s,box-shadow 0.2s}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .btn-outline{display:inline-flex;align-items:center;gap:0.5rem;padding:0.8rem 1.8rem;border:1px solid var(--border-hover);color:var(--text-secondary);border-radius:100px;font-size:0.9375rem;font-weight:500;transition:all 0.2s}
+    .btn-outline:hover{border-color:var(--text-primary);color:var(--text-primary)}
+
+    /* HERO */
+    .about-hero{padding:9rem 0 5rem;position:relative;overflow:hidden}
+    .about-hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 20% 50%,rgba(99,102,241,0.07),transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(236,72,153,0.06),transparent 55%);pointer-events:none}
+    .about-hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1}
+    .hero-kicker{font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent-purple);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.6rem}
+    .hero-kicker::before{content:'';width:20px;height:1px;background:var(--accent-purple)}
+    .about-hero h1{font-family:'Unbounded',sans-serif;font-size:clamp(2rem,4vw,3.8rem);font-weight:900;line-height:1.05;letter-spacing:-0.03em;margin-bottom:1.5rem}
+    .about-hero h1 span{background:linear-gradient(90deg,var(--accent-blue),var(--accent-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent}
+    .about-hero p{font-size:0.9375rem;color:var(--text-secondary);line-height:1.8;margin-bottom:1.2rem;max-width:48ch}
+    .cta-btns{display:flex;gap:1rem;flex-wrap:wrap}
+
+    /* FOUNDER CARD */
+    .founder-card{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:2.5rem;position:relative;overflow:hidden}
+    .founder-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-blue),var(--accent-purple),var(--accent-pink))}
+    .founder-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(236,72,153,0.15));border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:1.2rem}
+    .founder-name{font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.3rem}
+    .founder-role{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-purple);margin-bottom:1rem}
+    .founder-bio{font-size:0.875rem;color:var(--text-secondary);line-height:1.75}
+    .founder-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.2rem}
+    .founder-tag{padding:0.25rem 0.7rem;border-radius:100px;font-size:0.75rem;font-weight:500;background:var(--bg-secondary);border:1px solid var(--border);color:var(--text-secondary)}
+
+    /* STORY */
+    .story-section{border-top:1px solid var(--border)}
+    .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+    .story-timeline{display:flex;flex-direction:column;gap:0}
+    .timeline-item{display:flex;gap:1.5rem;padding-bottom:2rem;position:relative}
+    .timeline-item:last-child{padding-bottom:0}
+    .timeline-item::before{content:'';position:absolute;left:15px;top:36px;bottom:0;width:1px;background:var(--border)}
+    .timeline-item:last-child::before{display:none}
+    .timeline-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--accent-blue);background:var(--bg-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.75rem;font-family:'JetBrains Mono',monospace;color:var(--accent-blue)}
+    .timeline-content h4{font-size:0.9375rem;font-weight:600;margin-bottom:0.3rem}
+    .timeline-content p{font-size:0.875rem;color:var(--text-secondary);line-height:1.65}
+
+    /* VALUES */
+    .values-section{border-top:1px solid var(--border);background:var(--bg-secondary)}
+    .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+    .value-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:all 0.3s}
+    .value-card:hover{border-color:var(--border-hover);transform:translateY(-4px);box-shadow:var(--shadow)}
+    .value-icon{font-size:1.75rem;margin-bottom:1rem;display:block}
+    .value-card h3{font-family:'Unbounded',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:-0.01em;margin-bottom:0.6rem}
+    .value-card p{font-size:0.875rem;color:var(--text-secondary);line-height:1.7}
+
+    /* NUMBERS */
+    .numbers-section{border-top:1px solid var(--border)}
+    .numbers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:3rem}
+    .number-item{background:var(--bg-card);padding:2.5rem 2rem;text-align:center}
+    .number-val{font-family:'Unbounded',sans-serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:900;letter-spacing:-0.04em;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;display:block;line-height:1;margin-bottom:0.5rem}
+    .number-label{font-size:0.875rem;color:var(--text-muted)}
+
+    /* CTA */
+    .about-cta{border-top:1px solid var(--border);text-align:center}
+    .about-cta h2{font-family:'Unbounded',sans-serif;font-size:clamp(1.6rem,3vw,2.8rem);font-weight:900;letter-spacing:-0.03em;margin-bottom:1rem}
+    .about-cta p{font-size:0.9375rem;color:var(--text-secondary);margin-bottom:2rem;line-height:1.75;max-width:55ch;margin-left:auto;margin-right:auto}
+
+    /* FOOTER */
+    footer{border-top:1px solid var(--border);background:var(--bg-secondary)}
+    .footer-inner{max-width:1100px;margin:0 auto;padding:3rem 4rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+    .footer-logo{font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:900;background:linear-gradient(90deg,var(--accent-blue),var(--accent-pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent}
+    .footer-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+    .footer-links a{font-size:0.875rem;color:var(--text-muted);transition:color 0.2s}.footer-links a:hover{color:var(--text-primary)}
+    .footer-copy{font-size:0.8125rem;color:var(--text-muted)}
+
+    @media(max-width:1024px){.container{padding:0 2rem}.about-hero-inner,.story-grid{grid-template-columns:1fr;gap:3rem}.values-grid{grid-template-columns:1fr 1fr}.numbers-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:768px){.nav{padding:1rem 1.5rem}.nav-links,.btn-nav{display:none}.hamburger{display:flex}.container{padding:0 1.5rem}.section{padding:4rem 0}.about-hero{padding:7rem 0 3rem}.values-grid{grid-template-columns:1fr 1fr}.numbers-grid{grid-template-columns:1fr 1fr}.footer-inner{flex-direction:column;padding:2rem 1.5rem;text-align:center}.footer-links{justify-content:center}}
+    @media(max-width:480px){.values-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <a href="https://wa.me/919876543210" target="_blank" class="wa-float" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <nav class="nav" id="navbar">
+    <a href="index.html" class="nav-logo">WAKEMIND</a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="sessions.html">Sessions</a></li>
+      <li><a href="blog.html">Insights</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle"><span id="themeIcon">☀</span></button>
+      <a href="index.html#book" class="btn-nav">Book Free</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+  <a href="index.html" class="mobile-link">Home</a>
+  <a href="about.html" class="mobile-link">About</a>
+  <a href="sessions.html" class="mobile-link">Sessions</a>
+  <a href="blog.html" class="mobile-link">Insights</a>
+  <a href="contact.html" class="mobile-link">Contact</a>
+  <a href="index.html#book" class="mobile-link">Book Free Session</a>
+</nav>
+
+  <main>
+    <div class="about-hero">
+      <div class="container">
+        <div class="about-hero-inner">
+          <div class="reveal-left">
+            <p class="hero-kicker">Our story</p>
+            <h1>We teach minds,<br>not <span>subjects.</span></h1>
+            <p>WAKEMIND was born from one simple observation. People are not struggling because they are not smart. They are struggling because nobody ever showed them how their own brain works.</p>
+            <p>We exist to change that. One mind at a time.</p>
+            <div class="cta-btns" style="margin-top:1.5rem">
+              <a href="index.html#book" class="btn-primary">Book a Free Session</a>
+              <a href="sessions.html" class="btn-outline">See Sessions</a>
+            </div>
+          </div>
+          <div class="reveal-right">
+            <div class="founder-card">
+              <div class="founder-avatar">🧠</div>
+              <div class="founder-name">The Founder</div>
+              <div class="founder-role">WAKEMIND · Madurai, Tamil Nadu</div>
+              <p class="founder-bio">Someone who spent years wondering why school never taught them how to actually think. Not how to memorise. Not how to score. But how to truly understand, create, and reason. That question became WAKEMIND.</p>
+              <div class="founder-tags">
+                <span class="founder-tag">Mind Coach</span>
+                <span class="founder-tag">Creative Thinker</span>
+                <span class="founder-tag">Madurai</span>
+                <span class="founder-tag">Brain First</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="story-section">
+      <div class="container">
+        <div class="section story-grid">
+          <div class="reveal-left">
+            <p class="section-tag">How it started</p>
+            <h2 class="section-heading">A question that would not go away.</h2>
+            <p class="section-sub">Every great thing starts with a feeling that something is wrong. For WAKEMIND, that feeling was simple: why does school teach us everything except how to think?</p>
+          </div>
+          <div class="story-timeline">
+            <div class="timeline-item reveal delay-1">
+              <div class="timeline-dot">01</div>
+              <div class="timeline-content"><h4>The frustration</h4><p>Years of watching smart people feel stuck. Not because they lacked intelligence, but because nobody had ever shown them how to use it deliberately.</p></div>
+            </div>
+            <div class="timeline-item reveal delay-2">
+              <div class="timeline-dot">02</div>
+              <div class="timeline-content"><h4>The research</h4><p>Deep study into how the brain actually works. Left brain, right brain, creative thinking, logical thinking, how ideas form, how blocks happen.</p></div>
+            </div>
+            <div class="timeline-item reveal delay-3">
+              <div class="timeline-dot">03</div>
+              <div class="timeline-content"><h4>The method</h4><p>A unique approach built from the ground up. Not borrowed from any school system. Built entirely around how the human mind naturally learns and creates.</p></div>
+            </div>
+            <div class="timeline-item reveal delay-4">
+              <div class="timeline-dot">04</div>
+              <div class="timeline-content"><h4>WAKEMIND begins</h4><p>The first session. The first student who said, "I never knew my brain could do this." That moment made everything real.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="values-section">
+      <div class="container">
+        <div class="section">
+          <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto 0">
+            <p class="section-tag" style="justify-content:center;"><span></span>What we stand for</p>
+            <h2 class="section-heading">Our values are not words on a wall.</h2>
+            <p class="section-sub" style="margin:0 auto">They are the reason every session is built the way it is.</p>
+          </div>
+          <div class="values-grid">
+            <div class="value-card reveal delay-1"><span class="value-icon">🔓</span><h3>Everyone is capable</h3><p>We do not believe in fixed intelligence. Every brain is capable of creative and logical thinking. Our job is to bring out what is already there.</p></div>
+            <div class="value-card reveal delay-2"><span class="value-icon">🎯</span><h3>Depth over speed</h3><p>We would rather you truly understand one thing than half-understand ten. Real learning is slow, deep, and permanent.</p></div>
+            <div class="value-card reveal delay-3"><span class="value-icon">🧩</span><h3>Both sides together</h3><p>Logic without creativity is dry. Creativity without logic drifts. We teach both sides to work as one complete, powerful mind.</p></div>
+            <div class="value-card reveal delay-1"><span class="value-icon">🌱</span><h3>Your pace, your path</h3><p>No two minds learn the same way. Every session adapts to you, your style, your speed, your strengths.</p></div>
+            <div class="value-card reveal delay-2"><span class="value-icon">💬</span><h3>Honest conversation</h3><p>No lectures. No monologues. Every session is a real conversation where your questions matter more than any prepared script.</p></div>
+            <div class="value-card reveal delay-3"><span class="value-icon">🔥</span><h3>Permanent change</h3><p>We are not here to help you pass a test. We are here to change how you think forever. That is the only result we care about.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="numbers-section">
+      <div class="container">
+        <div class="section">
+          <div class="reveal" style="text-align:center">
+            <p class="section-tag" style="justify-content:center;"><span></span>By the numbers</p>
+            <h2 class="section-heading">Small numbers. Real impact.</h2>
+          </div>
+          <div class="numbers-grid">
+            <div class="number-item reveal delay-1"><span class="number-val" data-target="500" data-suffix="+">0</span><span class="number-label">People helped</span></div>
+            <div class="number-item reveal delay-2"><span class="number-val" data-target="96" data-suffix="%">0</span><span class="number-label">Say they think differently</span></div>
+            <div class="number-item reveal delay-3"><span class="number-val" data-target="100" data-suffix="%">0</span><span class="number-label">First session free</span></div>
+            <div class="number-item reveal delay-4"><span class="number-val" data-target="1" data-suffix="">1</span><span class="number-label">City, open to the world</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-cta">
+      <div class="container">
+        <div class="section reveal">
+          <p class="section-tag" style="justify-content:center;"><span></span>Ready to begin</p>
+          <h2>Meet the mind<br>behind WAKEMIND.</h2>
+          <p>Book a free discovery session. No commitment. Just a conversation about how your brain works and what becomes possible when you learn to use it fully.</p>
+          <div class="cta-btns" style="justify-content:center">
+            <a href="index.html#book" class="btn-primary">Book a Free Session</a>
+            <a href="contact.html" class="btn-outline">Say Hello</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-logo">WAKEMIND</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="sessions.html">Sessions</a><a href="blog.html">Insights</a><a href="contact.html">Contact</a>
+      </div>
+      <span class="footer-copy">2026 WAKEMIND. Madurai.</span>
+    </div>
+  </footer>
+
+  <script>
+    const html = document.documentElement;
+    const saved = localStorage.getItem('wm-theme') || 'dark';
+    html.setAttribute('data-theme', saved);
+    document.getElementById('themeIcon').textContent = saved === 'dark' ? '☀' : '☾';
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', t);
+      document.getElementById('themeIcon').textContent = t === 'dark' ? '☀' : '☾';
+      localStorage.setItem('wm-theme', t);
+    });
+    const navbar = document.getElementById('navbar');
+    const progressBar = document.getElementById('progressBar');
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+      backToTop.classList.toggle('visible', window.scrollY > 400);
+      progressBar.style.width = (window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100) + '%';
+    }, { passive: true });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => { const o = mobileMenu.classList.toggle('open'); hamburger.classList.toggle('open', o); });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobileMenu.classList.remove('open'); hamburger.classList.remove('open'); }));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => observer.observe(el));
+    const counterObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) {
+        const el = e.target, target = parseInt(el.dataset.target), suffix = el.dataset.suffix ?? '+';
+        const start = performance.now();
+        function update(now) {
+          const p = Math.min((now - start) / 2000, 1), eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if (p < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+        counterObs.unobserve(e.target);
+      }});
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.number-val').forEach(el => counterObs.observe(el));
+  </script>
+</body>
+</html>

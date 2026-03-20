@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Page Not Found — WAKEMIND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --transition-theme: background-color 0.4s ease, color 0.4s ease; }
+    [data-theme="dark"] {
+      --bg: #070710; --bg-card: #12121f;
+      --text-primary: #f0f0f8; --text-secondary: rgba(240,240,248,0.55); --text-muted: rgba(240,240,248,0.3);
+      --border: rgba(255,255,255,0.07); --border-hover: rgba(255,255,255,0.15);
+      --accent-blue: #6366f1; --accent-pink: #ec4899; --accent-purple: #a855f7;
+      --nav-bg: rgba(7,7,16,0.88); --shadow: 0 8px 40px rgba(0,0,0,0.4);
+    }
+    [data-theme="light"] {
+      --bg: #fafaf8; --bg-card: #ffffff;
+      --text-primary: #0f0f1a; --text-secondary: rgba(15,15,26,0.6); --text-muted: rgba(15,15,26,0.35);
+      --border: rgba(15,15,26,0.08); --border-hover: rgba(15,15,26,0.18);
+      --accent-blue: #4f46e5; --accent-pink: #db2777; --accent-purple: #9333ea;
+      --nav-bg: rgba(250,250,248,0.9); --shadow: 0 8px 40px rgba(0,0,0,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    @media (max-width: 768px) { html { font-size: 14px; } }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg); color: var(--text-primary);
+      min-height: 100vh; display: flex; flex-direction: column;
+      transition: var(--transition-theme);
+    }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* NAV */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 4rem; height: 64px;
+      background: var(--nav-bg); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: row; flex-wrap: nowrap;
+      align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .nav-logo {
+      font-family: 'Unbounded', sans-serif; font-size: 1.1rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; color: transparent;
+      flex-shrink: 0; white-space: nowrap;
+    }
+    .theme-toggle {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; transition: all 0.3s;
+    }
+    .theme-toggle:hover { color: var(--text-primary); border-color: var(--border-hover); }
+
+    /* MAIN */
+    main {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 8rem 2rem 4rem; text-align: center; position: relative; overflow: hidden;
+    }
+
+    /* Orbs */
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+    }
+    .orb-1 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(99,102,241,0.12), transparent 70%);
+      top: 10%; left: 10%;
+    }
+    .orb-2 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(236,72,153,0.1), transparent 70%);
+      bottom: 10%; right: 10%;
+    }
+
+    .content { position: relative; z-index: 1; max-width: 560px; }
+
+    .error-code {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(6rem, 20vw, 12rem);
+      font-weight: 900; line-height: 1;
+      letter-spacing: -0.05em;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; color: transparent;
+      margin-bottom: 0.5rem;
+      animation: fadeUp 0.8s ease 0.1s forwards; opacity: 0;
+    }
+
+    .error-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 700; letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      animation: fadeUp 0.8s ease 0.25s forwards; opacity: 0;
+    }
+
+    .error-desc {
+      font-size: 0.9375rem; color: var(--text-secondary);
+      line-height: 1.8; margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s ease 0.4s forwards; opacity: 0;
+    }
+
+    .error-actions {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.8s ease 0.55s forwards; opacity: 0;
+    }
+
+    .btn-primary {
+      padding: 0.75rem 1.8rem;
+      background: var(--text-primary); color: var(--bg);
+      border-radius: 100px; font-size: 0.9375rem; font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+    .btn-outline {
+      padding: 0.75rem 1.8rem;
+      border: 1px solid var(--border-hover); color: var(--text-secondary);
+      border-radius: 100px; font-size: 0.9375rem; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--text-primary); color: var(--text-primary); }
+
+    /* Quick links */
+    .quick-links {
+      margin-top: 3rem;
+      animation: fadeUp 0.8s ease 0.7s forwards; opacity: 0;
+    }
+    .quick-links p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 1rem;
+    }
+    .quick-links-grid {
+      display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap;
+    }
+    .quick-link {
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--border); border-radius: 100px;
+      font-size: 0.8125rem; color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+    .quick-link:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+    /* Countdown */
+    .countdown {
+      margin-top: 2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; color: var(--text-muted);
+      letter-spacing: 0.05em;
+      animation: fadeUp 0.8s ease 0.85s forwards; opacity: 0;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8125rem; color: var(--text-muted);
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-logo {
+      font-family: 'Unbounded', sans-serif; font-size: 0.9rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; color: transparent;
+    }
+
+    @media (max-width: 768px) {
+      .nav { padding: 0 1.5rem; }
+      footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">WAKEMIND</a>
+    <button class="theme-toggle" id="themeToggle"><span id="themeIcon">☀</span></button>
+  </nav>
+
+  <main>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="content">
+      <div class="error-code">404</div>
+      <h1 class="error-title">This page does not exist.</h1>
+      <p class="error-desc">
+        The page you are looking for may have been moved, renamed, or removed.
+        No worries, you can find what you need from the links below.
+      </p>
+      <div class="error-actions">
+        <a href="index.html" class="btn-primary">Go to Home</a>
+        <a href="contact.html" class="btn-outline">Contact Us</a>
+      </div>
+      <div class="quick-links">
+        <p>Or visit one of these pages</p>
+        <div class="quick-links-grid">
+          <a href="about.html" class="quick-link">About</a>
+          <a href="sessions.html" class="quick-link">Sessions</a>
+          <a href="blog.html" class="quick-link">Insights</a>
+          <a href="index.html#book" class="quick-link">Book Free Session</a>
+          <a href="contact.html" class="quick-link">Contact</a>
+        </div>
+      </div>
+      <p class="countdown" id="countdown">Taking you home in 10 seconds...</p>
+    </div>
+  </main>
+
+  <footer>
+    <span class="footer-logo">WAKEMIND</span>
+    <span>2026 WAKEMIND. All rights reserved.</span>
+    <a href="index.html" style="color: var(--accent-blue); font-size: 0.8125rem;">Back to Home</a>
+  </footer>
+
+  <script>
+    // Theme
+    const html = document.documentElement;
+    const saved = localStorage.getItem('wm-theme') || 'dark';
+    html.setAttribute('data-theme', saved);
+    document.getElementById('themeIcon').textContent = saved === 'dark' ? '☀' : '☾';
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', t);
+      document.getElementById('themeIcon').textContent = t === 'dark' ? '☀' : '☾';
+      localStorage.setItem('wm-theme', t);
+    });
+
+    // Auto redirect countdown
+    let seconds = 10;
+    const countEl = document.getElementById('countdown');
+    const timer = setInterval(() => {
+      seconds--;
+      if (seconds <= 0) {
+        clearInterval(timer);
+        window.location.href = 'index.html';
+      } else {
+        countEl.textContent = `Taking you home in ${seconds} second${seconds !== 1 ? 's' : ''}...`;
+      }
+    }, 1000);
+
+    // Cancel countdown if user clicks anything
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('click', () => clearInterval(timer));
+    });
+  </script>
+</body>
+</html>

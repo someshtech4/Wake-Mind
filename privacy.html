@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WAKEMIND Privacy Policy — how we collect, use, and protect your personal information.">
+  <meta name="robots" content="index, follow">
+  <title>Privacy Policy — WAKEMIND</title>
+  <link rel="canonical" href="https://wakemind.in/privacy">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --tt: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease; }
+    [data-theme="dark"] {
+      --bg:#070710;--bg2:#0e0e1a;--card:#12121f;--tp:#f0f0f8;
+      --ts:rgba(240,240,248,0.55);--tm:rgba(240,240,248,0.28);
+      --b:rgba(255,255,255,0.07);--bh:rgba(255,255,255,0.14);
+      --blue:#6366f1;--pink:#ec4899;--pur:#a855f7;--grn:#10b981;
+      --nav:rgba(7,7,16,0.88);--sh:0 8px 40px rgba(0,0,0,0.45);
+    }
+    [data-theme="light"] {
+      --bg:#fafaf8;--bg2:#f0ede8;--card:#ffffff;--tp:#0f0f1a;
+      --ts:rgba(15,15,26,0.58);--tm:rgba(15,15,26,0.32);
+      --b:rgba(15,15,26,0.08);--bh:rgba(15,15,26,0.17);
+      --blue:#4f46e5;--pink:#db2777;--pur:#9333ea;--grn:#059669;
+      --nav:rgba(250,250,248,0.92);--sh:0 8px 40px rgba(0,0,0,0.09);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{font-size:16px;scroll-behavior:smooth}
+    @media(max-width:1024px){html{font-size:15px}}
+    @media(max-width:768px){html{font-size:14px}}
+    body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--tp);line-height:1.7;transition:var(--tt)}
+    a{text-decoration:none;color:inherit}
+    button{cursor:pointer;border:none;background:none;font-family:inherit}
+
+    /* NAV */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:64px;padding:0 4rem;background:var(--nav);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:1rem}
+    .nav-logo{font-family:'Unbounded',sans-serif;font-size:1.1rem;font-weight:900;background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;flex-shrink:0;white-space:nowrap}
+    .nav-right{display:flex;align-items:center;gap:0.8rem;flex-shrink:0}
+    .tt-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--b);background:var(--card);color:var(--ts);display:flex;align-items:center;justify-content:center;font-size:0.95rem;transition:all 0.3s}
+    .tt-btn:hover{color:var(--tp);border-color:var(--bh)}
+    .btn-book{padding:0.55rem 1.3rem;background:var(--tp);color:var(--bg);border-radius:100px;font-size:0.875rem;font-weight:600;transition:transform 0.2s}
+    .btn-book:hover{transform:scale(1.04)}
+
+    /* HERO */
+    .hero{padding:8rem 4rem 4rem;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+    .hero-tag{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--tm);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.6rem}
+    .hero-tag::before{content:'';display:inline-block;width:20px;height:1px;background:var(--tm)}
+    .hero h1{font-family:'Unbounded',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-0.03em;margin-bottom:1.2rem}
+    .hero p{font-size:0.9375rem;color:var(--ts);line-height:1.85}
+    .updated-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.35rem 0.9rem;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;color:var(--grn);margin-bottom:1.5rem;width:fit-content}
+    .updated-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--grn);flex-shrink:0}
+    .hero-right{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .pill{background:var(--card);border:1px solid var(--b);border-radius:16px;padding:1.4rem;transition:border-color 0.2s,transform 0.2s}
+    .pill:hover{border-color:var(--bh);transform:translateY(-3px)}
+    .pill-icon{font-size:1.5rem;margin-bottom:0.8rem;display:block}
+    .pill h4{font-size:0.875rem;font-weight:600;margin-bottom:0.3rem}
+    .pill p{font-size:0.8125rem;color:var(--ts);line-height:1.6}
+    .pill.bl{border-top:2px solid var(--blue)}
+    .pill.gn{border-top:2px solid var(--grn)}
+    .pill.pk{border-top:2px solid var(--pink)}
+    .pill.pu{border-top:2px solid var(--pur)}
+
+    /* LAYOUT */
+    .layout{max-width:1100px;margin:0 auto;padding:0 4rem 6rem;display:grid;grid-template-columns:220px 1fr;gap:4rem;align-items:start}
+
+    /* SIDEBAR */
+    .sidebar{position:sticky;top:84px}
+    .sb-title{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--tm);margin-bottom:0.8rem}
+    .sb-nav{display:flex;flex-direction:column;gap:2px}
+    .sb-link{display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.8rem;border-radius:8px;font-size:0.875rem;color:var(--ts);transition:all 0.2s;cursor:pointer;border:1px solid transparent}
+    .sb-link:hover{background:var(--card);border-color:var(--b);color:var(--tp)}
+    .sb-link.on{background:var(--card);border-color:var(--b);color:var(--blue);font-weight:500}
+    .sb-dot{width:5px;height:5px;border-radius:50%;background:var(--tm);flex-shrink:0;transition:background 0.2s}
+    .sb-link.on .sb-dot{background:var(--blue)}
+    .sb-div{height:1px;background:var(--b);margin:1rem 0}
+    .sb-card{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:1.2rem}
+    .sb-card p{font-size:0.8125rem;color:var(--ts);line-height:1.65;margin-bottom:0.8rem}
+    .sb-card a{display:block;font-size:0.8125rem;color:var(--blue);margin-bottom:0.3rem;transition:opacity 0.2s}
+    .sb-card a:hover{opacity:0.75}
+
+    /* CONTENT */
+    .content{min-width:0}
+    .sec{margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid var(--b);scroll-margin-top:90px}
+    .sec:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+    .sec-num{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--tm);margin-bottom:0.5rem}
+    .sec h2{font-family:'Unbounded',sans-serif;font-size:clamp(1rem,2vw,1.3rem);font-weight:700;letter-spacing:-0.02em;margin-bottom:1.2rem}
+    .sec p{font-size:0.9375rem;color:var(--ts);line-height:1.85;margin-bottom:0.9rem}
+    .sec p:last-child{margin-bottom:0}
+    .sec p strong{color:var(--tp);font-weight:600}
+    .sec a{color:var(--blue);transition:opacity 0.2s}
+    .sec a:hover{opacity:0.75}
+    .pl{list-style:none;margin:0.8rem 0 1rem}
+    .pl li{display:flex;align-items:baseline;gap:0.8rem;font-size:0.9375rem;color:var(--ts);padding:0.5rem 0;border-bottom:1px solid var(--b);line-height:1.7}
+    .pl li:last-child{border-bottom:none}
+    .pl li::before{content:'✓';color:var(--grn);font-weight:700;font-size:0.8rem;flex-shrink:0}
+    .ibox{background:var(--card);border:1px solid var(--b);border-left:3px solid var(--blue);border-radius:0 12px 12px 0;padding:1.2rem 1.5rem;margin:1.2rem 0}
+    .ibox p{font-size:0.9rem;color:var(--ts);line-height:1.75;margin:0}
+    .sbox{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:1.5rem;margin:1.2rem 0}
+    .sbox p{font-size:0.9rem;color:var(--ts);line-height:1.85;margin:0}
+
+    /* FOOTER */
+    footer{background:var(--bg2);border-top:1px solid var(--b);padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:0.8125rem;color:var(--tm)}
+    .fl{font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:900;background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent}
+    .flinks{display:flex;gap:1.5rem;flex-wrap:wrap}
+    .flinks a{color:var(--tm);transition:color 0.2s;font-size:0.8125rem}
+    .flinks a:hover{color:var(--tp)}
+
+    /* RESPONSIVE */
+    @media(max-width:1024px){
+      .hero{grid-template-columns:1fr;gap:2.5rem;padding:8rem 2rem 3rem}
+      .hero-right{grid-template-columns:repeat(2,1fr)}
+      .layout{grid-template-columns:180px 1fr;gap:2.5rem;padding:0 2rem 5rem}
+      .nav{padding:0 2rem}
+      footer{padding:2rem}
+    }
+    @media(max-width:768px){
+      .nav{padding:0 1.5rem}
+      .btn-book{display:none}
+      .hero{padding:7rem 1.5rem 2rem}
+      .hero-right{grid-template-columns:1fr 1fr}
+      .layout{grid-template-columns:1fr;padding:0 1.5rem 4rem}
+      .sidebar{position:relative;top:auto}
+      .sb-nav{flex-direction:row;flex-wrap:wrap;gap:0.5rem}
+      .sb-link{font-size:0.8rem;padding:0.45rem 0.7rem}
+      footer{padding:1.5rem;flex-direction:column;text-align:center}
+      .flinks{justify-content:center}
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">WAKEMIND</a>
+  <div class="nav-right">
+    <button class="tt-btn" id="themeToggle"><span id="themeIcon">☀</span></button>
+    <a href="index.html#book" class="btn-book">Book Free</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <p class="hero-tag">Legal</p>
+      <h1>Privacy Policy</h1>
+      <span class="updated-badge">Last updated January 2026</span>
+      <p>We keep this simple and honest. We only collect what we need to run your sessions. We do not sell your data. We never will. This page tells you exactly what we do and why.</p>
+    </div>
+    <div class="hero-right">
+      <div class="pill gn">
+        <span class="pill-icon">🔒</span>
+        <h4>No data selling</h4>
+        <p>Your information never goes to anyone else.</p>
+      </div>
+      <div class="pill bl">
+        <span class="pill-icon">📋</span>
+        <h4>Only what we need</h4>
+        <p>Name and email. Nothing extra.</p>
+      </div>
+      <div class="pill pu">
+        <span class="pill-icon">🍪</span>
+        <h4>No tracking cookies</h4>
+        <p>We do not track you across the web.</p>
+      </div>
+      <div class="pill pk">
+        <span class="pill-icon">✉️</span>
+        <h4>You are in control</h4>
+        <p>Ask us to delete your data anytime.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <p class="sb-title">On this page</p>
+      <nav class="sb-nav" id="sbNav">
+        <a href="#who" class="sb-link on"><span class="sb-dot"></span>Who we are</a>
+        <a href="#collect" class="sb-link"><span class="sb-dot"></span>What we collect</a>
+        <a href="#use" class="sb-link"><span class="sb-dot"></span>How we use it</a>
+        <a href="#storage" class="sb-link"><span class="sb-dot"></span>Storage</a>
+        <a href="#sharing" class="sb-link"><span class="sb-dot"></span>Sharing</a>
+        <a href="#cookies" class="sb-link"><span class="sb-dot"></span>Cookies</a>
+        <a href="#rights" class="sb-link"><span class="sb-dot"></span>Your rights</a>
+        <a href="#contact-us" class="sb-link"><span class="sb-dot"></span>Contact</a>
+      </nav>
+      <div class="sb-div"></div>
+      <div class="sb-card">
+        <p>Questions about your data? Reach us directly.</p>
+        <a href="mailto:hello@wakemind.in">hello@wakemind.in</a>
+        <a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <div class="sec" id="who">
+        <p class="sec-num">Section 01</p>
+        <h2>Who we are</h2>
+        <p>WAKEMIND is a mind coaching platform based in Madurai, Tamil Nadu, India. We offer one-on-one online sessions that help people understand how their brain works and how to think more clearly.</p>
+        <p>Our website is <strong>wakemind.in</strong>. If you have any questions about this policy, reach us at <a href="mailto:hello@wakemind.in">hello@wakemind.in</a>.</p>
+      </div>
+
+      <div class="sec" id="collect">
+        <p class="sec-num">Section 02</p>
+        <h2>What information we collect</h2>
+        <p>We only collect information that you give us directly. This happens in two places.</p>
+        <p><strong>Booking form</strong></p>
+        <ul class="pl">
+          <li>Your name</li>
+          <li>Your email address</li>
+          <li>Your WhatsApp number (optional)</li>
+          <li>A short note about what you are looking for</li>
+        </ul>
+        <p><strong>Contact form</strong></p>
+        <ul class="pl">
+          <li>Your name</li>
+          <li>Your email address</li>
+          <li>Your message</li>
+        </ul>
+        <div class="ibox">
+          <p>We do not collect payment details on our website. Payments are handled directly between you and us after your session is confirmed.</p>
+        </div>
+      </div>
+
+      <div class="sec" id="use">
+        <p class="sec-num">Section 03</p>
+        <h2>How we use your information</h2>
+        <p>We use the information you give us only to:</p>
+        <ul class="pl">
+          <li>Reply to your booking requests and messages</li>
+          <li>Confirm and schedule your sessions</li>
+          <li>Send session reminders or follow-up notes</li>
+          <li>Improve how we communicate with you</li>
+        </ul>
+        <p>We do not send marketing emails without your clear permission. We do not use your information for any other purpose.</p>
+      </div>
+
+      <div class="sec" id="storage">
+        <p class="sec-num">Section 04</p>
+        <h2>How we store your information</h2>
+        <p>The booking and contact forms on our website store your information in your browser's local storage on your own device. The data stays on your computer and is not sent to an external server through the form itself.</p>
+        <p>When you reach us by email or WhatsApp, your messages are stored within those platforms under their own privacy policies.</p>
+        <div class="sbox">
+          <p>We keep your contact details only for as long as needed to run your sessions and answer your questions. After that, we delete them.</p>
+        </div>
+      </div>
+
+      <div class="sec" id="sharing">
+        <p class="sec-num">Section 05</p>
+        <h2>Who we share it with</h2>
+        <p>We do not sell, trade, or share your personal information with anyone. Full stop.</p>
+        <p>The only exception is if a court order or government authority legally requires us to share specific information. In that case, we would share only the minimum required and would tell you if we are legally allowed to do so.</p>
+      </div>
+
+      <div class="sec" id="cookies">
+        <p class="sec-num">Section 06</p>
+        <h2>Cookies</h2>
+        <p>Our website uses one small piece of local storage to remember your preferred theme, either dark or light mode. This is not a tracking cookie. It stays on your device and we cannot read it.</p>
+        <ul class="pl">
+          <li>No tracking cookies</li>
+          <li>No advertising cookies</li>
+          <li>No analytics tools like Google Analytics</li>
+          <li>No third-party scripts that follow you</li>
+        </ul>
+      </div>
+
+      <div class="sec" id="rights">
+        <p class="sec-num">Section 07</p>
+        <h2>Your rights</h2>
+        <p>You have the right to ask us at any time to:</p>
+        <ul class="pl">
+          <li>Show you what information we hold about you</li>
+          <li>Correct any information that is wrong</li>
+          <li>Delete all your information from our records</li>
+          <li>Stop using your information completely</li>
+        </ul>
+        <p>To do any of these, email us at <a href="mailto:hello@wakemind.in">hello@wakemind.in</a>. We will respond within 7 working days.</p>
+      </div>
+
+      <div class="sec" id="contact-us">
+        <p class="sec-num">Section 08</p>
+        <h2>Contact us about privacy</h2>
+        <p>If you have any questions about this policy or how we handle your information, reach out. We are happy to explain anything in plain language.</p>
+        <div class="sbox">
+          <p>
+            Email: <a href="mailto:hello@wakemind.in">hello@wakemind.in</a><br><br>
+            WhatsApp: <a href="https://wa.me/919876543210" target="_blank" rel="noopener">+91 98765 43210</a><br><br>
+            Location: Madurai, Tamil Nadu, India
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span class="fl">WAKEMIND</span>
+  <div class="flinks">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="sessions.html">Sessions</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </div>
+  <span>2026 WAKEMIND. All rights reserved.</span>
+</footer>
+
+<script>
+  // Theme
+  const html = document.documentElement;
+  const saved = localStorage.getItem('wm-theme') || 'dark';
+  html.setAttribute('data-theme', saved);
+  document.getElementById('themeIcon').textContent = saved === 'dark' ? '☀' : '☾';
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', t);
+    document.getElementById('themeIcon').textContent = t === 'dark' ? '☀' : '☾';
+    localStorage.setItem('wm-theme', t);
+  });
+
+  // Active sidebar on scroll
+  const sections = document.querySelectorAll('.sec[id]');
+  const links    = document.querySelectorAll('.sb-link');
+
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('on'));
+        const a = document.querySelector(`.sb-link[href="#${e.target.id}"]`);
+        if (a) a.classList.add('on');
+      }
+    });
+  }, { rootMargin: '-25% 0px -65% 0px' }).observe
+  ? sections.forEach(s => new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.remove('on'));
+          const a = document.querySelector(`.sb-link[href="#${e.target.id}"]`);
+          if (a) a.classList.add('on');
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' }).observe(s))
+  : null;
+
+  // Smooth scroll sidebar links
+  links.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>

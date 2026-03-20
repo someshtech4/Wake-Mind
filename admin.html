@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel - WAKEMIND</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --transition-theme: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+
+    [data-theme="dark"] {
+      --bg-primary: #070710;
+      --bg-secondary: #0e0e1a;
+      --bg-card: #12121f;
+      --bg-card-hover: #17172a;
+      --bg-input: #0e0e1a;
+      --text-primary: #f0f0f8;
+      --text-secondary: rgba(240,240,248,0.55);
+      --text-muted: rgba(240,240,248,0.3);
+      --border: rgba(255,255,255,0.07);
+      --border-hover: rgba(255,255,255,0.15);
+      --border-focus: rgba(99,102,241,0.5);
+      --accent-blue: #6366f1;
+      --accent-pink: #ec4899;
+      --accent-purple: #a855f7;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --accent-amber: #f59e0b;
+      --nav-bg: rgba(7,7,16,0.9);
+      --shadow: 0 8px 40px rgba(0,0,0,0.5);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #fafaf8;
+      --bg-secondary: #f0ede8;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8f6f2;
+      --bg-input: #f5f3ef;
+      --text-primary: #0f0f1a;
+      --text-secondary: rgba(15,15,26,0.6);
+      --text-muted: rgba(15,15,26,0.35);
+      --border: rgba(15,15,26,0.08);
+      --border-hover: rgba(15,15,26,0.18);
+      --border-focus: rgba(79,70,229,0.4);
+      --accent-blue: #4f46e5;
+      --accent-pink: #db2777;
+      --accent-purple: #9333ea;
+      --accent-green: #059669;
+      --accent-red: #dc2626;
+      --accent-amber: #d97706;
+      --nav-bg: rgba(250,250,248,0.92);
+      --shadow: 0 8px 40px rgba(0,0,0,0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    @media (max-width: 768px) { html { font-size: 14px; } }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: var(--transition-theme);
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ── LOGIN SCREEN ── */
+    .login-screen {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem;
+      background: var(--bg-primary);
+      position: relative; overflow: hidden;
+    }
+
+    .login-orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+    }
+    .login-orb-1 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(99,102,241,0.2), transparent 70%);
+      top: -10%; left: -5%;
+    }
+    .login-orb-2 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(236,72,153,0.15), transparent 70%);
+      bottom: -5%; right: -5%;
+    }
+
+    .login-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem;
+      width: 100%; max-width: 420px;
+      position: relative; z-index: 1;
+      box-shadow: var(--shadow);
+    }
+
+    .login-box::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-pink));
+      border-radius: 20px 20px 0 0;
+    }
+
+    .login-logo {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.2rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 0.4rem; display: block;
+    }
+
+    .login-box h2 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.3rem; font-weight: 900;
+      letter-spacing: -0.02em; margin-bottom: 0.5rem;
+    }
+
+    .login-box p {
+      font-size: 0.875rem; color: var(--text-muted);
+      margin-bottom: 2rem; line-height: 1.6;
+    }
+
+    .form-group { margin-bottom: 1.2rem; }
+
+    .form-label {
+      display: block;
+      font-size: 0.8125rem; font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.05em;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9375rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .form-input:focus { border-color: var(--border-focus); }
+    .form-input::placeholder { color: var(--text-muted); }
+
+    .login-error {
+      font-size: 0.8125rem; color: var(--accent-red);
+      margin-top: 0.5rem; display: none;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--text-primary); color: var(--bg-primary);
+      border-radius: 10px;
+      font-size: 0.9375rem; font-weight: 600;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      margin-top: 0.5rem;
+    }
+    .btn-login:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── ADMIN LAYOUT ── */
+    .admin-layout { display: none; min-height: 100vh; }
+    .admin-layout.visible { display: flex; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px; flex-shrink: 0;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      position: fixed; top: 0; left: 0; bottom: 0;
+      z-index: 100;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-logo {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      display: block; margin-bottom: 0.2rem;
+    }
+
+    .sidebar-sub {
+      font-size: 0.75rem; color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em;
+    }
+
+    .sidebar-nav { padding: 1rem 0; flex: 1; }
+
+    .sidebar-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border-left: 2px solid transparent;
+    }
+    .sidebar-item:hover { color: var(--text-primary); background: var(--bg-card); }
+    .sidebar-item.active {
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border-left-color: var(--accent-blue);
+    }
+    .sidebar-item-icon { font-size: 1rem; flex-shrink: 0; }
+
+    .sidebar-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+
+    .btn-sidebar-action {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8125rem; font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+    .btn-sidebar-action:hover { background: var(--bg-card); color: var(--text-primary); }
+
+    /* MAIN CONTENT */
+    .admin-main {
+      margin-left: 240px; flex: 1;
+      display: flex; flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      padding: 1rem 2rem;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 50;
+    }
+
+    .topbar-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1rem; font-weight: 900; letter-spacing: -0.02em;
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 0.8rem; }
+
+    .theme-toggle {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; transition: all 0.2s ease;
+    }
+    .theme-toggle:hover { color: var(--text-primary); border-color: var(--border-hover); }
+
+    .btn-new-post {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.55rem 1.1rem;
+      background: var(--accent-blue); color: white;
+      border-radius: 8px;
+      font-size: 0.875rem; font-weight: 600;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .btn-new-post:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* PAGE AREAS */
+    .page-area { padding: 2rem; display: none; }
+    .page-area.active { display: block; }
+
+    /* STATS CARDS */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1rem; margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: border-color 0.2s ease;
+    }
+    .stat-card:hover { border-color: var(--border-hover); }
+
+    .stat-card-label {
+      font-size: 0.75rem; font-weight: 500;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-card-num {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 2rem; font-weight: 900; letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    /* POST LIST */
+    .section-heading {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1rem; font-weight: 900; letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+    }
+
+    .post-list { display: flex; flex-direction: column; gap: 0.8rem; }
+
+    .post-list-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.2rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .post-list-item:hover { border-color: var(--border-hover); background: var(--bg-card-hover); }
+
+    .post-list-emoji { font-size: 1.5rem; flex-shrink: 0; }
+
+    .post-list-info { flex: 1; min-width: 0; }
+
+    .post-list-title {
+      font-size: 0.9375rem; font-weight: 600;
+      margin-bottom: 0.25rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .post-list-meta {
+      font-size: 0.8125rem; color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+
+    .status-badge {
+      padding: 0.2rem 0.6rem; border-radius: 100px;
+      font-size: 0.6875rem; font-weight: 500;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .status-published { background: rgba(16,185,129,0.12); color: var(--accent-green); }
+    .status-draft     { background: rgba(245,158,11,0.12); color: var(--accent-amber); }
+
+    .post-list-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+
+    .btn-action {
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.8125rem; font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .btn-edit { border: 1px solid var(--border); color: var(--text-secondary); }
+    .btn-edit:hover { border-color: var(--accent-blue); color: var(--accent-blue); background: rgba(99,102,241,0.06); }
+    .btn-delete { border: 1px solid var(--border); color: var(--text-secondary); }
+    .btn-delete:hover { border-color: var(--accent-red); color: var(--accent-red); background: rgba(239,68,68,0.06); }
+    .btn-toggle-status { border: 1px solid var(--border); color: var(--text-secondary); }
+    .btn-toggle-status:hover { border-color: var(--accent-green); color: var(--accent-green); background: rgba(16,185,129,0.06); }
+
+    /* EDITOR */
+    .editor-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+    }
+
+    .editor-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.2rem; }
+    .editor-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+    .editor-row-full { margin-bottom: 1.2rem; }
+
+    .input-label {
+      display: block;
+      font-size: 0.8125rem; font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+      font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em;
+    }
+
+    .input-field, .select-field, .textarea-field {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9375rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .input-field:focus, .select-field:focus, .textarea-field:focus { border-color: var(--border-focus); }
+    .input-field::placeholder, .textarea-field::placeholder { color: var(--text-muted); }
+    .select-field option { background: var(--bg-card); }
+
+    .textarea-field {
+      resize: vertical; line-height: 1.75;
+      min-height: 90px;
+    }
+
+    .excerpt-field { min-height: 90px; }
+
+    .char-count {
+      font-size: 0.75rem; color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      text-align: right; margin-top: 0.3rem;
+    }
+
+    /* ── RICH TEXT EDITOR ── */
+    .rich-editor-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .rich-editor-wrap:focus-within { border-color: var(--border-focus); }
+
+    .toolbar {
+      display: flex; align-items: center;
+      flex-wrap: wrap; gap: 2px;
+      padding: 0.6rem 0.75rem;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar-group {
+      display: flex; align-items: center; gap: 2px;
+      padding-right: 0.6rem;
+      margin-right: 0.4rem;
+      border-right: 1px solid var(--border);
+    }
+    .toolbar-group:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+
+    .tb-btn {
+      min-width: 30px; height: 30px;
+      padding: 0 0.4rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8125rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s ease;
+      cursor: pointer; white-space: nowrap;
+    }
+    .tb-btn:hover {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+    .tb-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: white;
+    }
+
+    .tb-select {
+      height: 30px; padding: 0 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8125rem; font-weight: 500;
+      outline: none; cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+    .tb-select:focus { border-color: var(--border-focus); }
+    .tb-select option { background: var(--bg-card); }
+
+    .tb-divider {
+      width: 1px; height: 20px;
+      background: var(--border);
+      margin: 0 0.3rem; flex-shrink: 0;
+    }
+
+    .rich-editor {
+      min-height: 380px;
+      padding: 1.2rem 1.2rem;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9375rem;
+      line-height: 1.8;
+      outline: none;
+      overflow-y: auto;
+    }
+
+    .rich-editor:empty::before {
+      content: attr(data-placeholder);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Rendered content styles inside editor */
+    .rich-editor h1 { font-family: 'Unbounded', sans-serif; font-size: 1.6rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.02em; margin: 1.2rem 0 0.6rem; }
+    .rich-editor h2 { font-family: 'Unbounded', sans-serif; font-size: 1.3rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; margin: 1rem 0 0.5rem; }
+    .rich-editor h3 { font-family: 'Unbounded', sans-serif; font-size: 1.1rem; font-weight: 700; line-height: 1.3; margin: 0.9rem 0 0.5rem; }
+    .rich-editor h4 { font-size: 1rem; font-weight: 700; margin: 0.8rem 0 0.4rem; }
+    .rich-editor h5 { font-size: 0.9375rem; font-weight: 600; margin: 0.7rem 0 0.4rem; color: var(--text-secondary); }
+    .rich-editor h6 { font-size: 0.875rem; font-weight: 600; margin: 0.6rem 0 0.4rem; color: var(--text-muted); }
+    .rich-editor p  { margin: 0 0 0.9rem; }
+    .rich-editor b, .rich-editor strong { font-weight: 700; }
+    .rich-editor i, .rich-editor em { font-style: italic; }
+    .rich-editor u  { text-decoration: underline; }
+    .rich-editor ul { padding-left: 1.5rem; margin: 0.5rem 0 0.9rem; list-style: disc; }
+    .rich-editor ol { padding-left: 1.5rem; margin: 0.5rem 0 0.9rem; list-style: decimal; }
+    .rich-editor li { margin-bottom: 0.3rem; }
+    .rich-editor blockquote {
+      border-left: 3px solid var(--accent-purple);
+      margin: 1rem 0; padding: 0.6rem 1rem;
+      background: rgba(168,85,247,0.06);
+      border-radius: 0 8px 8px 0;
+      font-style: italic; color: var(--text-secondary);
+    }
+    .rich-editor a { color: var(--accent-blue); text-decoration: underline; }
+
+    /* Preview panel */
+    .preview-toggle {
+      display: flex; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+      margin-bottom: 0.5rem; width: fit-content;
+    }
+    .preview-btn {
+      padding: 0.4rem 1rem;
+      font-size: 0.8125rem; font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.2s ease; cursor: pointer;
+      border: none; background: transparent;
+      font-family: 'Outfit', sans-serif;
+    }
+    .preview-btn.active { background: var(--text-primary); color: var(--bg-primary); }
+
+    .preview-pane {
+      display: none;
+      min-height: 380px; padding: 1.2rem;
+      background: var(--bg-input);
+      border-radius: 0 0 10px 10px;
+      font-size: 0.9375rem; line-height: 1.8;
+      color: var(--text-primary);
+      overflow-y: auto;
+    }
+    .preview-pane.visible { display: block; }
+    .preview-pane h1 { font-family: 'Unbounded', sans-serif; font-size: 1.6rem; font-weight: 900; letter-spacing: -0.02em; margin: 1.2rem 0 0.6rem; }
+    .preview-pane h2 { font-family: 'Unbounded', sans-serif; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; margin: 1rem 0 0.5rem; }
+    .preview-pane h3 { font-family: 'Unbounded', sans-serif; font-size: 1.1rem; font-weight: 700; margin: 0.9rem 0 0.5rem; }
+    .preview-pane h4 { font-size: 1rem; font-weight: 700; margin: 0.8rem 0 0.4rem; }
+    .preview-pane h5 { font-size: 0.9375rem; font-weight: 600; margin: 0.7rem 0 0.4rem; color: var(--text-secondary); }
+    .preview-pane h6 { font-size: 0.875rem; font-weight: 600; margin: 0.6rem 0 0.4rem; color: var(--text-muted); }
+    .preview-pane p  { margin: 0 0 0.9rem; }
+    .preview-pane b, .preview-pane strong { font-weight: 700; }
+    .preview-pane i, .preview-pane em { font-style: italic; }
+    .preview-pane ul { padding-left: 1.5rem; margin: 0.5rem 0 0.9rem; list-style: disc; }
+    .preview-pane ol { padding-left: 1.5rem; margin: 0.5rem 0 0.9rem; list-style: decimal; }
+    .preview-pane li { margin-bottom: 0.3rem; }
+    .preview-pane blockquote {
+      border-left: 3px solid var(--accent-purple);
+      margin: 1rem 0; padding: 0.6rem 1rem;
+      background: rgba(168,85,247,0.06);
+      border-radius: 0 8px 8px 0;
+      font-style: italic; color: var(--text-secondary);
+    }
+
+    .editor-actions {
+      display: flex; gap: 0.8rem; justify-content: flex-end;
+      margin-top: 1.5rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .btn-save-draft {
+      padding: 0.7rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .btn-save-draft:hover { border-color: var(--accent-amber); color: var(--accent-amber); }
+
+    .btn-publish {
+      padding: 0.7rem 1.5rem;
+      background: var(--accent-blue); color: white;
+      border-radius: 8px;
+      font-size: 0.875rem; font-weight: 600;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .btn-publish:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-cancel {
+      padding: 0.7rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .btn-cancel:hover { border-color: var(--border-hover); color: var(--text-secondary); }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.8rem 1.5rem;
+      font-size: 0.875rem; font-weight: 500;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      opacity: 0; z-index: 3000;
+      display: flex; align-items: center; gap: 0.6rem;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.success { border-color: rgba(16,185,129,0.3); color: var(--accent-green); }
+    .toast.error   { border-color: rgba(239,68,68,0.3);   color: var(--accent-red); }
+
+    /* EMPTY LIST */
+    .empty-list {
+      text-align: center; padding: 4rem 2rem;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+    .empty-list span { font-size: 2.5rem; display: block; margin-bottom: 0.8rem; }
+    .empty-list p { font-size: 0.875rem; line-height: 1.7; }
+
+    /* CONFIRM DIALOG */
+    .confirm-overlay {
+      position: fixed; inset: 0; z-index: 4000;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center;
+    }
+    .confirm-overlay.open { display: flex; }
+    .confirm-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem; max-width: 380px; width: 90%;
+      box-shadow: var(--shadow);
+    }
+    .confirm-box h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1rem; font-weight: 900; margin-bottom: 0.6rem;
+    }
+    .confirm-box p { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6; }
+    .confirm-btns { display: flex; gap: 0.8rem; justify-content: flex-end; }
+    .btn-confirm-cancel {
+      padding: 0.6rem 1.2rem; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.875rem; color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .btn-confirm-cancel:hover { border-color: var(--border-hover); color: var(--text-primary); }
+    .btn-confirm-delete {
+      padding: 0.6rem 1.2rem;
+      background: var(--accent-red); color: white;
+      border-radius: 8px; font-size: 0.875rem; font-weight: 600;
+      transition: opacity 0.2s ease;
+    }
+    .btn-confirm-delete:hover { opacity: 0.85; }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px; padding: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+    .menu-toggle:hover { border-color: var(--border-hover); }
+    .menu-toggle span {
+      display: block; width: 18px; height: 2px;
+      background: var(--text-primary); border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 199;
+      backdrop-filter: blur(2px);
+    }
+    @media (max-width: 1024px) {
+      .sidebar { width: 200px; }
+      .admin-main { margin-left: 200px; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .editor-row-3 { grid-template-columns: 1fr 1fr; }
+      .topbar { padding: 1rem 1.5rem; }
+      .page-area { padding: 1.5rem; }
+      .sidebar-item { padding: 0.7rem 1.2rem; font-size: 0.84rem; }
+    }
+
+    /* ============================================
+       RESPONSIVE — MOBILE (max 768px)
+    ============================================ */
+    @media (max-width: 768px) {
+
+      /* Sidebar slides in/out */
+      .sidebar {
+        width: 260px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 200;
+        box-shadow: 4px 0 24px rgba(0,0,0,0.3);
+      }
+      .sidebar.open { transform: translateX(0); }
+
+      /* Overlay behind open sidebar */
+      .sidebar-overlay {
+        display: none;
+        position: fixed; inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 199;
+        backdrop-filter: blur(2px);
+      }
+      .sidebar-overlay.open { display: block; }
+
+      /* Main takes full width */
+      .admin-main { margin-left: 0; }
+
+      /* Topbar */
+      .topbar {
+        padding: 0.8rem 1rem;
+        gap: 0.6rem;
+      }
+
+      .topbar-title { font-size: 0.875rem; }
+
+      /* Show hamburger */
+      .menu-toggle { display: flex; }
+
+      /* Page padding */
+      .page-area { padding: 1rem; }
+
+      /* Stats — 1 column on very small, 2 on medium mobile */
+      .stats-row { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+
+      /* Stat card compact */
+      .stat-card { padding: 1rem; }
+      .stat-card-num { font-size: 1.6rem; }
+
+      /* Post list item — stack on mobile */
+      .post-list-item {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        padding: 1rem;
+      }
+      .post-list-info { min-width: 0; flex: 1 1 calc(100% - 3rem); }
+      .post-list-actions {
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.4rem;
+      }
+      .btn-action { font-size: 0.75rem; padding: 0.35rem 0.7rem; }
+      .status-badge { font-size: 0.6rem; }
+
+      /* Editor rows — single column */
+      .editor-row,
+      .editor-row-3 { grid-template-columns: 1fr; gap: 1rem; }
+
+      /* Editor card */
+      .editor-card { padding: 1.2rem; }
+
+      /* Toolbar wraps naturally */
+      .toolbar { gap: 3px; padding: 0.5rem; }
+      .tb-btn { min-width: 28px; height: 28px; font-size: 0.78rem; }
+      .tb-select { height: 28px; font-size: 0.78rem; }
+
+      /* Rich editor height */
+      .rich-editor { min-height: 260px; }
+
+      /* Preview toggle */
+      .preview-toggle { width: 100%; }
+      .preview-btn { flex: 1; text-align: center; }
+
+      /* Editor actions */
+      .editor-actions {
+        flex-direction: column-reverse;
+        gap: 0.6rem;
+      }
+      .btn-publish,
+      .btn-save-draft,
+      .btn-cancel {
+        width: 100%;
+        text-align: center;
+        padding: 0.85rem;
+      }
+
+      /* Section heading */
+      .section-heading { font-size: 0.9rem; margin-bottom: 1rem; }
+
+      /* Topbar new post btn */
+      .btn-new-post span:first-child { display: none; }
+      .btn-new-post { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
+
+      /* Login box */
+      .login-box { padding: 2rem 1.5rem; }
+    }
+
+    /* ============================================
+       RESPONSIVE — SMALL MOBILE (max 480px)
+    ============================================ */
+    @media (max-width: 480px) {
+      .stats-row { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+      .stat-card-num { font-size: 1.4rem; }
+      .stat-card-label { font-size: 0.68rem; }
+      .post-list-title { font-size: 0.875rem; }
+      .toolbar-group { padding-right: 0.4rem; margin-right: 0.2rem; }
+      .rich-editor { min-height: 220px; font-size: 0.875rem; }
+      .confirm-box { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-orb login-orb-1"></div>
+    <div class="login-orb login-orb-2"></div>
+    <div class="login-box">
+      <span class="login-logo">WAKEMIND</span>
+      <h2>Admin Access</h2>
+      <p>Enter your password to open the dashboard.</p>
+      <div class="form-group">
+        <label class="form-label" for="adminPassword">Password</label>
+        <input type="password" class="form-input" id="adminPassword" placeholder="Enter password" autocomplete="current-password">
+        <p class="login-error" id="loginError">Incorrect password. Please try again.</p>
+      </div>
+      <button class="btn-login" id="loginBtn">Open Dashboard</button>
+    </div>
+  </div>
+
+  <!-- ADMIN LAYOUT -->
+  <div class="admin-layout" id="adminLayout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">WAKEMIND</span>
+        <span class="sidebar-sub">Content Dashboard</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-item active" data-page="dashboard">
+          <span class="sidebar-item-icon">📊</span> Dashboard
+        </div>
+        <div class="sidebar-item" data-page="posts">
+          <span class="sidebar-item-icon">📝</span> All Posts
+        </div>
+        <div class="sidebar-item" data-page="new-post">
+          <span class="sidebar-item-icon">✏️</span> New Post
+        </div>
+        <div class="sidebar-item" data-page="drafts">
+          <span class="sidebar-item-icon">📄</span> Drafts
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="blog.html" target="_blank" class="btn-sidebar-action">
+          <span>🔗</span> View Blog
+        </a>
+        <button class="btn-sidebar-action" id="logoutBtn">
+          <span>🚪</span> Log Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- SIDEBAR OVERLAY (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN -->
+    <div class="admin-main">
+
+      <!-- TOPBAR -->
+      <div class="topbar">
+        <div style="display:flex; align-items:center; gap:0.8rem;">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+            <span></span><span></span><span></span>
+          </button>
+          <span class="topbar-title" id="topbarTitle">Dashboard</span>
+        </div>
+        <div class="topbar-right">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span id="themeIcon">☀</span>
+          </button>
+          <button class="btn-new-post" id="topNewPost">
+            <span>+</span> New Post
+          </button>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div class="page-area active" id="page-dashboard">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-card-label">Total Posts</div>
+            <div class="stat-card-num" id="statTotal">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Published</div>
+            <div class="stat-card-num" id="statPublished" style="color:var(--accent-green)">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Drafts</div>
+            <div class="stat-card-num" id="statDrafts" style="color:var(--accent-amber)">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Categories</div>
+            <div class="stat-card-num" id="statCats" style="color:var(--accent-purple)">0</div>
+          </div>
+        </div>
+        <h3 class="section-heading">Recent Posts</h3>
+        <div id="recentList" class="post-list"></div>
+      </div>
+
+      <!-- ALL POSTS -->
+      <div class="page-area" id="page-posts">
+        <h3 class="section-heading">All Posts</h3>
+        <div id="allPostsList" class="post-list"></div>
+      </div>
+
+      <!-- NEW / EDIT POST -->
+      <div class="page-area" id="page-new-post">
+        <h3 class="section-heading" id="editorHeading">New Post</h3>
+        <div class="editor-card">
+          <input type="hidden" id="editPostId">
+          <div class="editor-row">
+            <div>
+              <label class="input-label" for="postTitle">Post Title</label>
+              <input type="text" class="input-field" id="postTitle" placeholder="Write a clear, interesting title" maxlength="120">
+            </div>
+            <div>
+              <label class="input-label" for="postEmoji">Cover Emoji</label>
+              <input type="text" class="input-field" id="postEmoji" placeholder="e.g. 🧠" maxlength="4">
+            </div>
+          </div>
+          <div class="editor-row-3">
+            <div>
+              <label class="input-label" for="postCategory">Category</label>
+              <select class="select-field" id="postCategory">
+                <option value="whole-brain">Whole Brain</option>
+                <option value="creative">Creative Mind</option>
+                <option value="logical">Logical Mind</option>
+                <option value="mindset">Mindset</option>
+              </select>
+            </div>
+            <div>
+              <label class="input-label" for="postAuthor">Author</label>
+              <input type="text" class="input-field" id="postAuthor" placeholder="Your name" value="WAKEMIND">
+            </div>
+            <div>
+              <label class="input-label" for="postDate">Date</label>
+              <input type="date" class="input-field" id="postDate">
+            </div>
+          </div>
+          <div class="editor-row-full">
+            <label class="input-label" for="postExcerpt">Short Excerpt <span style="color:var(--text-muted);font-weight:400">(shown on blog cards)</span></label>
+            <textarea class="textarea-field excerpt-field" id="postExcerpt" placeholder="Write a 1-2 sentence summary of the post. This appears on the blog listing page." maxlength="250"></textarea>
+            <div class="char-count"><span id="excerptCount">0</span> / 250</div>
+          </div>
+          <div class="editor-row-full">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.5rem; flex-wrap:wrap; gap:0.5rem;">
+              <label class="input-label" style="margin-bottom:0">Full Article Content</label>
+              <div class="preview-toggle">
+                <button class="preview-btn active" id="modeWrite">Write</button>
+                <button class="preview-btn" id="modePreview">Preview</button>
+              </div>
+            </div>
+
+            <div class="rich-editor-wrap">
+              <!-- TOOLBAR -->
+              <div class="toolbar" id="editorToolbar">
+
+                <!-- Headings -->
+                <div class="toolbar-group">
+                  <select class="tb-select" id="tbHeading" title="Heading style">
+                    <option value="">Paragraph</option>
+                    <option value="h1">H1</option>
+                    <option value="h2">H2</option>
+                    <option value="h3">H3</option>
+                    <option value="h4">H4</option>
+                    <option value="h5">H5</option>
+                    <option value="h6">H6</option>
+                  </select>
+                </div>
+
+                <!-- Text format -->
+                <div class="toolbar-group">
+                  <button class="tb-btn" id="tbBold" title="Bold (Ctrl+B)"><b>B</b></button>
+                  <button class="tb-btn" id="tbItalic" title="Italic (Ctrl+I)"><i>I</i></button>
+                  <button class="tb-btn" id="tbUnderline" title="Underline (Ctrl+U)"><u>U</u></button>
+                  <button class="tb-btn" id="tbStrike" title="Strikethrough"><s>S</s></button>
+                </div>
+
+                <!-- Lists -->
+                <div class="toolbar-group">
+                  <button class="tb-btn" id="tbUL" title="Bullet list">&#8226; List</button>
+                  <button class="tb-btn" id="tbOL" title="Numbered list">1. List</button>
+                </div>
+
+                <!-- Alignment -->
+                <div class="toolbar-group">
+                  <button class="tb-btn" id="tbLeft"   title="Align left">&#8676;</button>
+                  <button class="tb-btn" id="tbCenter" title="Align center">&#8677;</button>
+                  <button class="tb-btn" id="tbRight"  title="Align right">&#8677;</button>
+                </div>
+
+                <!-- Extras -->
+                <div class="toolbar-group">
+                  <button class="tb-btn" id="tbQuote" title="Blockquote">" "</button>
+                  <button class="tb-btn" id="tbHR" title="Horizontal rule">— HR</button>
+                  <button class="tb-btn" id="tbLink" title="Insert link">🔗</button>
+                </div>
+
+                <!-- Clear -->
+                <div class="toolbar-group">
+                  <button class="tb-btn" id="tbClear" title="Clear formatting">✕ Clear</button>
+                </div>
+
+              </div>
+
+              <!-- EDITABLE AREA -->
+              <div
+                class="rich-editor"
+                id="richEditor"
+                contenteditable="true"
+                data-placeholder="Write your full article here. Select text and use the toolbar to format it. Use H1 for main title, H2 for sections, H3 for sub-sections, and P for body text."
+                spellcheck="true"
+              ></div>
+
+              <!-- PREVIEW PANE -->
+              <div class="preview-pane" id="previewPane"></div>
+            </div>
+
+            <div class="char-count"><span id="contentCount">0</span> words</div>
+          </div>
+          <div class="editor-actions">
+            <button class="btn-cancel" id="editorCancel">Cancel</button>
+            <button class="btn-save-draft" id="saveDraftBtn">Save as Draft</button>
+            <button class="btn-publish" id="publishBtn">Publish Post</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRAFTS -->
+      <div class="page-area" id="page-drafts">
+        <h3 class="section-heading">Drafts</h3>
+        <div id="draftsList" class="post-list"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- CONFIRM DIALOG -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+      <h3>Delete this post?</h3>
+      <p>This action cannot be undone. The post will be permanently removed.</p>
+      <div class="confirm-btns">
+        <button class="btn-confirm-cancel" id="confirmCancel">Keep it</button>
+        <button class="btn-confirm-delete" id="confirmDelete">Yes, delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── THEME ──
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon   = document.getElementById('themeIcon');
+    const savedTheme  = localStorage.getItem('wm-theme') || 'dark';
+    html.setAttribute('data-theme', savedTheme);
+    themeIcon.textContent = savedTheme === 'dark' ? '☀' : '☾';
+    themeToggle.addEventListener('click', () => {
+      const t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', t);
+      themeIcon.textContent = t === 'dark' ? '☀' : '☾';
+      localStorage.setItem('wm-theme', t);
+    });
+
+    // ── LOGIN ──
+    const loginScreen  = document.getElementById('loginScreen');
+    const adminLayout  = document.getElementById('adminLayout');
+    const loginBtn     = document.getElementById('loginBtn');
+    const adminPwInput = document.getElementById('adminPassword');
+    const loginError   = document.getElementById('loginError');
+
+    // Password: wakemind2025
+    const ADMIN_PASSWORD = 'wakemind2025';
+
+    function checkSession() {
+      if (sessionStorage.getItem('wm-admin') === 'true') {
+        loginScreen.style.display = 'none';
+        adminLayout.classList.add('visible');
+        refreshAll();
+      }
+    }
+
+    function doLogin() {
+      if (adminPwInput.value === ADMIN_PASSWORD) {
+        sessionStorage.setItem('wm-admin', 'true');
+        loginScreen.style.display = 'none';
+        adminLayout.classList.add('visible');
+        loginError.style.display = 'none';
+        adminPwInput.value = '';
+        refreshAll();
+      } else {
+        loginError.style.display = 'block';
+        adminPwInput.value = '';
+        adminPwInput.focus();
+      }
+    }
+
+    loginBtn.addEventListener('click', doLogin);
+    adminPwInput.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('wm-admin');
+      loginScreen.style.display = 'flex';
+      adminLayout.classList.remove('visible');
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('wm-admin');
+      sessionStorage.removeItem('wm-token');
+      sessionStorage.removeItem('wm-grant');
+      window.location.replace('index.html');
+    });
+
+    // ── DATA ──
+    function getPosts()        { try { return JSON.parse(localStorage.getItem('wm-posts') || '[]'); } catch { return []; } }
+    function savePosts(posts)  { localStorage.setItem('wm-posts', JSON.stringify(posts)); }
+    function genId()           { return Date.now() + Math.random().toString(36).slice(2,7); }
+
+    const catLabels = {
+      'whole-brain': 'Whole Brain',
+      'creative':    'Creative Mind',
+      'logical':     'Logical Mind',
+      'mindset':     'Mindset'
+    };
+
+    function fmtDate(iso) {
+      return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    // ── NAVIGATION ──
+    const pages = ['dashboard','posts','new-post','drafts'];
+
+    function goTo(page) {
+      pages.forEach(p => {
+        document.getElementById('page-'+p).classList.toggle('active', p === page);
+        document.querySelector(`[data-page="${p}"]`).classList.toggle('active', p === page);
+      });
+      const titles = { dashboard: 'Dashboard', posts: 'All Posts', 'new-post': 'New Post', drafts: 'Drafts' };
+      document.getElementById('topbarTitle').textContent = titles[page] || page;
+      if (page === 'dashboard') refreshDashboard();
+      if (page === 'posts')     refreshPostsList('allPostsList', getPosts());
+      if (page === 'drafts')    refreshPostsList('draftsList', getPosts().filter(p => p.status === 'draft'));
+    }
+
+    document.querySelectorAll('[data-page]').forEach(item => {
+      item.addEventListener('click', () => {
+        if (item.dataset.page === 'new-post') resetEditor();
+        goTo(item.dataset.page);
+      });
+    });
+
+    document.getElementById('topNewPost').addEventListener('click', () => {
+      resetEditor();
+      goTo('new-post');
+    });
+
+    // ── DASHBOARD ──
+    function refreshDashboard() {
+      const posts = getPosts();
+      const published = posts.filter(p => p.status === 'published');
+      const drafts    = posts.filter(p => p.status === 'draft');
+      const cats      = [...new Set(posts.map(p => p.category))];
+      document.getElementById('statTotal').textContent     = posts.length;
+      document.getElementById('statPublished').textContent = published.length;
+      document.getElementById('statDrafts').textContent    = drafts.length;
+      document.getElementById('statCats').textContent      = cats.length;
+      const recent = [...posts].sort((a,b) => new Date(b.date)-new Date(a.date)).slice(0, 5);
+      refreshPostsList('recentList', recent);
+    }
+
+    // ── POST LIST RENDERER ──
+    function refreshPostsList(containerId, posts) {
+      const el = document.getElementById(containerId);
+      if (!posts || posts.length === 0) {
+        el.innerHTML = `<div class="empty-list"><span>📄</span><p>No posts here yet.<br>Write your first one.</p></div>`;
+        return;
+      }
+      el.innerHTML = posts.sort((a,b) => new Date(b.date)-new Date(a.date)).map(post => `
+        <div class="post-list-item">
+          <span class="post-list-emoji">${post.emoji || '🧠'}</span>
+          <div class="post-list-info">
+            <div class="post-list-title">${escHtml(post.title)}</div>
+            <div class="post-list-meta">
+              <span>${catLabels[post.category] || post.category}</span>
+              <span>·</span>
+              <span>${fmtDate(post.date)}</span>
+            </div>
+          </div>
+          <span class="status-badge status-${post.status}">${post.status}</span>
+          <div class="post-list-actions">
+            <button class="btn-action btn-toggle-status" data-id="${post.id}" title="${post.status === 'published' ? 'Move to draft' : 'Publish'}">
+              ${post.status === 'published' ? '↓ Draft' : '↑ Publish'}
+            </button>
+            <button class="btn-action btn-edit" data-id="${post.id}">Edit</button>
+            <button class="btn-action btn-delete" data-id="${post.id}">Delete</button>
+          </div>
+        </div>`).join('');
+
+      // Bind actions
+      el.querySelectorAll('.btn-edit').forEach(btn => {
+        btn.addEventListener('click', () => editPost(btn.dataset.id));
+      });
+      el.querySelectorAll('.btn-delete').forEach(btn => {
+        btn.addEventListener('click', () => askDelete(btn.dataset.id));
+      });
+      el.querySelectorAll('.btn-toggle-status').forEach(btn => {
+        btn.addEventListener('click', () => toggleStatus(btn.dataset.id));
+      });
+    }
+
+    // ── EDITOR ──
+    const postTitle    = document.getElementById('postTitle');
+    const postEmoji    = document.getElementById('postEmoji');
+    const postCategory = document.getElementById('postCategory');
+    const postAuthor   = document.getElementById('postAuthor');
+    const postDate     = document.getElementById('postDate');
+    const postExcerpt  = document.getElementById('postExcerpt');
+    const richEditor   = document.getElementById('richEditor');
+    const previewPane  = document.getElementById('previewPane');
+    const editPostId   = document.getElementById('editPostId');
+
+    // ── TOOLBAR COMMANDS ──
+    function cmd(command, value) {
+      richEditor.focus();
+      document.execCommand(command, false, value || null);
+      updateToolbarState();
+    }
+
+    document.getElementById('tbBold').addEventListener('click',      () => cmd('bold'));
+    document.getElementById('tbItalic').addEventListener('click',    () => cmd('italic'));
+    document.getElementById('tbUnderline').addEventListener('click', () => cmd('underline'));
+    document.getElementById('tbStrike').addEventListener('click',    () => cmd('strikeThrough'));
+    document.getElementById('tbUL').addEventListener('click',        () => cmd('insertUnorderedList'));
+    document.getElementById('tbOL').addEventListener('click',        () => cmd('insertOrderedList'));
+    document.getElementById('tbLeft').addEventListener('click',      () => cmd('justifyLeft'));
+    document.getElementById('tbCenter').addEventListener('click',    () => cmd('justifyCenter'));
+    document.getElementById('tbRight').addEventListener('click',     () => cmd('justifyRight'));
+    document.getElementById('tbClear').addEventListener('click',     () => cmd('removeFormat'));
+
+    document.getElementById('tbQuote').addEventListener('click', () => {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount) {
+        const range = sel.getRangeAt(0);
+        const bq = document.createElement('blockquote');
+        bq.appendChild(range.extractContents());
+        range.insertNode(bq);
+        sel.removeAllRanges();
+      }
+      updateWordCount();
+    });
+
+    document.getElementById('tbHR').addEventListener('click', () => {
+      cmd('insertHorizontalRule');
+    });
+
+    document.getElementById('tbLink').addEventListener('click', () => {
+      const url = prompt('Enter URL:', 'https://');
+      if (url) cmd('createLink', url);
+    });
+
+    // Heading select
+    document.getElementById('tbHeading').addEventListener('change', function() {
+      richEditor.focus();
+      const val = this.value;
+      if (val === '') {
+        document.execCommand('formatBlock', false, 'p');
+      } else {
+        document.execCommand('formatBlock', false, val);
+      }
+      this.value = '';
+      updateToolbarState();
+      updateWordCount();
+    });
+
+    // Update toolbar active states
+    function updateToolbarState() {
+      const states = {
+        tbBold:      document.queryCommandState('bold'),
+        tbItalic:    document.queryCommandState('italic'),
+        tbUnderline: document.queryCommandState('underline'),
+        tbStrike:    document.queryCommandState('strikeThrough'),
+        tbUL:        document.queryCommandState('insertUnorderedList'),
+        tbOL:        document.queryCommandState('insertOrderedList'),
+      };
+      Object.entries(states).forEach(([id, active]) => {
+        document.getElementById(id).classList.toggle('active', active);
+      });
+    }
+
+    richEditor.addEventListener('keyup', updateToolbarState);
+    richEditor.addEventListener('mouseup', updateToolbarState);
+    richEditor.addEventListener('selectionchange', updateToolbarState);
+
+    // Word count from rich editor
+    function updateWordCount() {
+      const text = richEditor.innerText || '';
+      const count = text.trim() ? text.trim().split(/\s+/).length : 0;
+      document.getElementById('contentCount').textContent = count;
+    }
+    richEditor.addEventListener('input', updateWordCount);
+
+    // Prevent losing focus on toolbar click
+    document.getElementById('editorToolbar').addEventListener('mousedown', e => {
+      if (e.target.tagName !== 'SELECT' && e.target.tagName !== 'INPUT') {
+        e.preventDefault();
+      }
+    });
+
+    // ── WRITE / PREVIEW TOGGLE ──
+    document.getElementById('modeWrite').addEventListener('click', function() {
+      this.classList.add('active');
+      document.getElementById('modePreview').classList.remove('active');
+      richEditor.style.display = 'block';
+      document.getElementById('editorToolbar').style.display = 'flex';
+      previewPane.classList.remove('visible');
+    });
+
+    document.getElementById('modePreview').addEventListener('click', function() {
+      this.classList.add('active');
+      document.getElementById('modeWrite').classList.remove('active');
+      richEditor.style.display = 'none';
+      document.getElementById('editorToolbar').style.display = 'none';
+      previewPane.innerHTML = richEditor.innerHTML || '<p style="color:var(--text-muted)">Nothing to preview yet.</p>';
+      previewPane.classList.add('visible');
+    });
+
+    // ── RESET EDITOR ──
+    function resetEditor() {
+      editPostId.value   = '';
+      postTitle.value    = '';
+      postEmoji.value    = '🧠';
+      postCategory.value = 'whole-brain';
+      postAuthor.value   = 'WAKEMIND';
+      postDate.value     = new Date().toISOString().split('T')[0];
+      postExcerpt.value  = '';
+      richEditor.innerHTML = '';
+      previewPane.innerHTML = '';
+      previewPane.classList.remove('visible');
+      richEditor.style.display = 'block';
+      document.getElementById('editorToolbar').style.display = 'flex';
+      document.getElementById('modeWrite').classList.add('active');
+      document.getElementById('modePreview').classList.remove('active');
+      document.getElementById('editorHeading').textContent = 'New Post';
+      document.getElementById('excerptCount').textContent  = '0';
+      document.getElementById('contentCount').textContent  = '0';
+    }
+
+    // ── LOAD POST INTO EDITOR ──
+    function editPost(id) {
+      const post = getPosts().find(p => p.id == id);
+      if (!post) return;
+      editPostId.value   = post.id;
+      postTitle.value    = post.title;
+      postEmoji.value    = post.emoji || '🧠';
+      postCategory.value = post.category;
+      postAuthor.value   = post.author || 'WAKEMIND';
+      postDate.value     = post.date ? post.date.split('T')[0] : new Date().toISOString().split('T')[0];
+      postExcerpt.value  = post.excerpt || '';
+      richEditor.innerHTML = post.content || '';
+      previewPane.classList.remove('visible');
+      richEditor.style.display = 'block';
+      document.getElementById('editorToolbar').style.display = 'flex';
+      document.getElementById('modeWrite').classList.add('active');
+      document.getElementById('modePreview').classList.remove('active');
+      document.getElementById('editorHeading').textContent = 'Edit Post';
+      document.getElementById('excerptCount').textContent  = postExcerpt.value.length;
+      updateWordCount();
+      goTo('new-post');
+    }
+
+    // Excerpt counter
+    postExcerpt.addEventListener('input', () => {
+      document.getElementById('excerptCount').textContent = postExcerpt.value.length;
+    });
+
+    // ── SAVE / PUBLISH ──
+    document.getElementById('saveDraftBtn').addEventListener('click', () => savePost('draft'));
+    document.getElementById('publishBtn').addEventListener('click',   () => savePost('published'));
+    document.getElementById('editorCancel').addEventListener('click', () => {
+      resetEditor(); goTo('posts');
+    });
+
+    function savePost(status) {
+      const title   = postTitle.value.trim();
+      const content = richEditor.innerHTML.trim();
+      const text    = richEditor.innerText.trim();
+
+      if (!title)  { showToast('Please add a title.', 'error'); return; }
+      if (!text)   { showToast('Please write some content.', 'error'); return; }
+
+      const posts  = getPosts();
+      const isEdit = !!editPostId.value;
+      const now    = new Date(postDate.value || new Date()).toISOString();
+
+      if (isEdit) {
+        const idx = posts.findIndex(p => p.id == editPostId.value);
+        if (idx !== -1) {
+          posts[idx] = { ...posts[idx], title,
+            emoji:    postEmoji.value || '🧠',
+            category: postCategory.value,
+            author:   postAuthor.value,
+            date:     now,
+            excerpt:  postExcerpt.value.trim(),
+            content,
+            status,
+            updatedAt: new Date().toISOString()
+          };
+        }
+      } else {
+        posts.push({
+          id:        genId(),
+          title,
+          emoji:     postEmoji.value || '🧠',
+          category:  postCategory.value,
+          author:    postAuthor.value,
+          date:      now,
+          excerpt:   postExcerpt.value.trim(),
+          content,
+          status,
+          createdAt: new Date().toISOString()
+        });
+      }
+
+      savePosts(posts);
+      showToast(status === 'published' ? 'Post published.' : 'Saved as draft.', 'success');
+      resetEditor();
+      goTo('posts');
+      refreshDashboard();
+    }
+
+    // ── TOGGLE STATUS ──
+    function toggleStatus(id) {
+      const posts = getPosts();
+      const idx   = posts.findIndex(p => p.id == id);
+      if (idx === -1) return;
+      posts[idx].status = posts[idx].status === 'published' ? 'draft' : 'published';
+      savePosts(posts);
+      showToast(posts[idx].status === 'published' ? 'Post published.' : 'Moved to drafts.', 'success');
+      refreshAll();
+    }
+
+    // ── DELETE ──
+    let pendingDeleteId = null;
+
+    function askDelete(id) {
+      pendingDeleteId = id;
+      document.getElementById('confirmOverlay').classList.add('open');
+    }
+
+    document.getElementById('confirmCancel').addEventListener('click', () => {
+      document.getElementById('confirmOverlay').classList.remove('open');
+      pendingDeleteId = null;
+    });
+
+    document.getElementById('confirmDelete').addEventListener('click', () => {
+      if (!pendingDeleteId) return;
+      const posts = getPosts().filter(p => p.id != pendingDeleteId);
+      savePosts(posts);
+      document.getElementById('confirmOverlay').classList.remove('open');
+      pendingDeleteId = null;
+      showToast('Post deleted.', 'success');
+      refreshAll();
+    });
+
+    // ── TOAST ──
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = (type === 'success' ? '✓ ' : '✕ ') + msg;
+      toast.className = `toast ${type} show`;
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ── HELPERS ──
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function refreshAll() {
+      refreshDashboard();
+      refreshPostsList('allPostsList', getPosts());
+      refreshPostsList('draftsList', getPosts().filter(p => p.status === 'draft'));
+    }
+
+    // ── SIDEBAR TOGGLE (mobile) ──
+    const menuToggle    = document.getElementById('menuToggle');
+    const sidebar       = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebarOverlay.classList.add('open');
+      menuToggle.classList.add('open');
+      menuToggle.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebarOverlay.classList.remove('open');
+      menuToggle.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+    });
+
+    sidebarOverlay.addEventListener('click', closeSidebar);
+
+    // Close sidebar on nav item click (mobile)
+    document.querySelectorAll('.sidebar-item').forEach(item => {
+      item.addEventListener('click', () => {
+        if (window.innerWidth <= 768) closeSidebar();
+      });
+    });
+
+    // ── INIT ──
+    postDate.value = new Date().toISOString().split('T')[0];
+    checkSession();
+
+  </script>
+</body>
+</html>

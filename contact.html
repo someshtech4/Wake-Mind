@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact WAKEMIND - Reach us on WhatsApp, email, or fill the form. We reply within 24 hours. Based in Madurai, Tamil Nadu.">
+  <meta name="robots" content="index, follow">
+  <title>Contact and FAQ - WAKEMIND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--t:background-color 0.4s ease,color 0.4s ease,border-color 0.4s ease}
+    [data-theme="dark"]{--bg:#070710;--bg2:#0e0e1a;--card:#12121f;--cardh:#17172a;--tp:#f0f0f8;--ts:rgba(240,240,248,0.55);--tm:rgba(240,240,248,0.3);--b:rgba(255,255,255,0.07);--bh:rgba(255,255,255,0.15);--bf:rgba(99,102,241,0.5);--blue:#6366f1;--pink:#ec4899;--pur:#a855f7;--grn:#10b981;--red:#ef4444;--nav:rgba(7,7,16,0.88);--sh:0 8px 40px rgba(0,0,0,0.4)}
+    [data-theme="light"]{--bg:#fafaf8;--bg2:#f0ede8;--card:#fff;--cardh:#f8f6f2;--tp:#0f0f1a;--ts:rgba(15,15,26,0.6);--tm:rgba(15,15,26,0.35);--b:rgba(15,15,26,0.08);--bh:rgba(15,15,26,0.18);--bf:rgba(79,70,229,0.4);--blue:#4f46e5;--pink:#db2777;--pur:#9333ea;--grn:#059669;--red:#dc2626;--nav:rgba(250,250,248,0.92);--sh:0 8px 40px rgba(0,0,0,0.08)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;font-size:16px}@media(max-width:1024px){html{font-size:15px}}@media(max-width:768px){html{font-size:14px}}
+    body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--tp);overflow-x:hidden;transition:var(--t);line-height:1.7}
+    a{text-decoration:none;color:inherit}ul{list-style:none}button{cursor:pointer;border:none;background:none;font-family:inherit}
+    .pb{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,var(--blue),var(--pur),var(--pink));z-index:2000;transition:width .1s linear}
+    .btt{position:fixed;bottom:2rem;right:2rem;width:42px;height:42px;border-radius:50%;background:var(--tp);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1rem;opacity:0;transform:translateY(20px);transition:all .3s;z-index:500;box-shadow:var(--sh)}
+    .btt.v{opacity:1;transform:translateY(0)}.btt:hover{transform:translateY(-3px)}
+    .wa{position:fixed;bottom:2rem;left:2rem;z-index:500;width:50px;height:50px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.35);transition:transform .3s}
+    .wa:hover{transform:scale(1.1)}.wa svg{width:26px;height:26px;fill:#fff}
+    nav.top{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.1rem 4rem;background:var(--nav);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;transition:var(--t);flex-direction:row;flex-wrap:nowrap;gap:1rem;height:64px}
+    nav.top.sc{padding-top:.75rem;padding-bottom:.75rem}
+    .logo{font-family:'Unbounded',sans-serif;font-size:1.1rem;font-weight:900;background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent}
+    .nl{display:flex;flex-direction:row;flex-wrap:nowrap;gap:1.8rem;align-items:center;flex-shrink:0}.nl a{font-size:.875rem;font-weight:500;color:var(--ts);transition:color .2s;position:relative}
+    .nl a::after{display:none}
+    .nl a:hover{color:var(--tp)}.nl a.act{color:var(--tp)}
+    .nr{display:flex;align-items:center;gap:1rem}
+    .tt{width:38px;height:38px;border-radius:50%;border:1px solid var(--b);background:var(--card);color:var(--ts);display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:all .3s}
+    .tt:hover{color:var(--tp);transform:rotate(20deg)}
+    .bnav{padding:.55rem 1.3rem;background:var(--tp);color:var(--bg);border-radius:100px;font-size:.875rem;font-weight:600;transition:transform .2s}.bnav:hover{transform:scale(1.04)}
+    .hbg{display:none;flex-direction:column;gap:5px;padding:4px}
+    .hbg span{display:block;width:22px;height:2px;background:var(--tp);border-radius:2px;transition:all .3s}
+    .hbg.op span:nth-child(1){transform:translateY(7px) rotate(45deg)}.hbg.op span:nth-child(2){opacity:0}.hbg.op span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .mm{display:none;position:fixed;top:60px;left:0;right:0;background:var(--nav);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);padding:1.5rem 2rem;z-index:999;flex-direction:column;gap:1rem}
+    .mm.op{display:flex}.mm a{font-size:1rem;color:var(--ts);padding:.4rem 0;border-bottom:1px solid var(--b)}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 4rem}
+    .sec{padding:6rem 0}
+    .tag{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--tm);display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem}
+    .tag::before{content:'';display:inline-block;width:20px;height:1px;background:var(--tm)}
+    .h2{font-family:'Unbounded',sans-serif;font-size:clamp(1.6rem,3vw,2.8rem);font-weight:900;line-height:1.1;letter-spacing:-.03em;margin-bottom:1.2rem}
+    .sub{font-size:.9375rem;color:var(--ts);line-height:1.8;max-width:55ch}
+    .rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:translateY(0)}
+    .rl{opacity:0;transform:translateX(-30px);transition:opacity .7s ease,transform .7s ease}.rl.in{opacity:1;transform:translateX(0)}
+    .rr{opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease}.rr.in{opacity:1;transform:translateX(0)}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+    /* HERO */
+    .hero{padding:9rem 0 5rem;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 25% 50%,rgba(99,102,241,.07),transparent 55%),radial-gradient(ellipse at 75% 30%,rgba(236,72,153,.06),transparent 55%);pointer-events:none}
+    .hero-in{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1}
+    .hero-kicker{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pink);margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem}
+    .hero-kicker::before{content:'';width:20px;height:1px;background:var(--pink)}
+    .hero h1{font-family:'Unbounded',sans-serif;font-size:clamp(2rem,4vw,3.8rem);font-weight:900;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.2rem}
+    .hero p{font-size:.9375rem;color:var(--ts);line-height:1.8;max-width:48ch}
+
+    /* CONTACT CHANNELS */
+    .channels{display:flex;flex-direction:column;gap:1rem}
+    .channel{background:var(--card);border:1px solid var(--b);border-radius:14px;padding:1.5rem;display:flex;align-items:center;gap:1.2rem;transition:all .3s;text-decoration:none}
+    .channel:hover{border-color:var(--bh);transform:translateX(6px)}
+    .ch-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+    .ch-wa{background:rgba(37,211,102,.12)}
+    .ch-em{background:rgba(99,102,241,.12)}
+    .ch-ig{background:rgba(236,72,153,.12)}
+    .ch-loc{background:rgba(245,158,11,.12)}
+    .ch-label{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tm);margin-bottom:.2rem}
+    .ch-value{font-size:.9375rem;font-weight:600;color:var(--tp)}
+    .ch-note{font-size:.8125rem;color:var(--ts);margin-top:.1rem}
+
+    /* CONTACT FORM */
+    .form-card{background:var(--card);border:1px solid var(--b);border-radius:20px;padding:2.5rem;position:relative;overflow:hidden}
+    .form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--pur),var(--pink))}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+    .form-group{margin-bottom:1rem}
+    .form-label{display:block;font-size:.8125rem;font-weight:500;color:var(--ts);margin-bottom:.5rem;font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
+    .form-input,.form-select,.form-textarea{width:100%;padding:.75rem 1rem;background:var(--bg2);border:1px solid var(--b);border-radius:10px;color:var(--tp);font-family:'Outfit',sans-serif;font-size:.9375rem;outline:none;transition:border-color .2s}
+    .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--bf)}
+    .form-input::placeholder,.form-textarea::placeholder{color:var(--tm)}
+    .form-select option{background:var(--card)}
+    .form-textarea{resize:vertical;min-height:120px;line-height:1.7}
+    .form-submit{width:100%;padding:.9rem;background:var(--tp);color:var(--bg);border-radius:10px;font-size:.9375rem;font-weight:600;font-family:'Outfit',sans-serif;transition:opacity .2s,transform .2s;margin-top:.5rem}
+    .form-submit:hover{opacity:.88;transform:translateY(-1px)}
+    .form-submit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+    .form-note{font-size:.8125rem;color:var(--tm);text-align:center;margin-top:.8rem}
+    .form-success{display:none;text-align:center;padding:3rem 2rem}
+    .form-success .s-icon{font-size:3rem;margin-bottom:1rem;display:block}
+    .form-success h3{font-family:'Unbounded',sans-serif;font-size:1.1rem;font-weight:900;letter-spacing:-.02em;margin-bottom:.6rem}
+    .form-success p{font-size:.9375rem;color:var(--ts);line-height:1.7}
+
+    /* FAQ */
+    .faq-section{border-top:1px solid var(--b)}
+    .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:3rem}
+    .faq-col{display:flex;flex-direction:column;gap:0}
+    .faq-item{border-bottom:1px solid var(--b);overflow:hidden}
+    .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0;text-align:left;font-size:.9375rem;font-weight:600;color:var(--tp);transition:color .2s;cursor:pointer;background:none;border:none;font-family:'Outfit',sans-serif}
+    .faq-q:hover{color:var(--blue)}
+    .faq-icon{font-size:1.2rem;color:var(--tm);flex-shrink:0;transition:transform .3s;line-height:1}
+    .faq-item.open .faq-icon{transform:rotate(45deg);color:var(--blue)}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s ease}
+    .faq-item.open .faq-a{max-height:300px}
+    .faq-a p{font-size:.875rem;color:var(--ts);line-height:1.75;padding-bottom:1.2rem}
+    .faq-col:first-child .faq-item{padding-right:2rem;border-right:1px solid var(--b)}
+    .faq-col:last-child .faq-item{padding-left:2rem}
+
+    footer{border-top:1px solid var(--b);background:var(--bg2)}
+    .fi{max-width:1100px;margin:0 auto;padding:3rem 4rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+    .fl{font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:900;background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent}
+    .fls{display:flex;gap:1.5rem;flex-wrap:wrap}
+    .fls a{font-size:.875rem;color:var(--tm);transition:color .2s}.fls a:hover{color:var(--tp)}
+    .fc{font-size:.8125rem;color:var(--tm)}
+
+    @media(max-width:1024px){.wrap{padding:0 2rem}.hero-in{grid-template-columns:1fr;gap:3rem}.faq-grid{grid-template-columns:1fr}.faq-col:first-child .faq-item{padding-right:0;border-right:none}.faq-col:last-child .faq-item{padding-left:0}}
+    @media(max-width:768px){nav.top{padding:1rem 1.5rem}.nl,.bnav{display:none}.hbg{display:flex}.wrap{padding:0 1.5rem}.sec{padding:4rem 0}.hero{padding:7rem 0 3rem}.form-row{grid-template-columns:1fr}.fi{flex-direction:column;padding:2rem 1.5rem;text-align:center}.fls{justify-content:center}}
+  </style>
+</head>
+<body>
+  <div class="pb" id="pb"></div>
+  <button class="btt" id="btt" aria-label="Back to top">↑</button>
+  <a href="https://wa.me/919876543210" target="_blank" class="wa" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <nav class="top" id="nav">
+    <a href="index.html" class="logo">WAKEMIND</a>
+    <ul class="nl" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="sessions.html">Sessions</a></li>
+      <li><a href="blog.html">Insights</a></li>
+      <li><a href="contact.html" class="act">Contact</a></li>
+    </ul>
+    <div class="nr">
+      <button class="tt" id="tt"><span id="ti">☀</span></button>
+      <a href="index.html#book" class="bnav">Book Free</a>
+      <button class="hbg" id="hbg"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <nav class="mm" id="mm">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="sessions.html">Sessions</a>
+    <a href="blog.html">Insights</a>
+    <a href="contact.html">Contact</a>
+    <a href="index.html#book">Book Free Session</a>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <div class="hero">
+      <div class="wrap">
+        <div class="hero-in">
+          <div class="rl">
+            <p class="hero-kicker">Get in touch</p>
+            <h1>We are one message away.</h1>
+            <p>Whether you have a question, want to know more before booking, or just want to say hello, reach out. We reply within 24 hours, every time.</p>
+            <div class="channels" style="margin-top:2rem">
+              <a href="https://wa.me/919876543210" target="_blank" class="channel">
+                <div class="ch-icon ch-wa">💬</div>
+                <div><div class="ch-label">WhatsApp</div><div class="ch-value">+91 98765 43210</div><div class="ch-note">Fastest way to reach us</div></div>
+              </a>
+              <a href="/cdn-cgi/l/email-protection#e78f828b8b88a790868c828a8e8983c98e89" class="channel">
+                <div class="ch-icon ch-em">✉️</div>
+                <div><div class="ch-label">Email</div><div class="ch-value"><span class="__cf_email__" data-cfemail="076f626b6b684770666c626a6e6963296e69">[email&#160;protected]</span></div><div class="ch-note">We reply within 24 hours</div></div>
+              </a>
+              <a href="https://instagram.com/wakemind" target="_blank" class="channel">
+                <div class="ch-icon ch-ig">📸</div>
+                <div><div class="ch-label">Instagram</div><div class="ch-value">@wakemind.in</div><div class="ch-note">Follow for brain insights</div></div>
+              </a>
+              <div class="channel" style="cursor:default">
+                <div class="ch-icon ch-loc">📍</div>
+                <div><div class="ch-label">Location</div><div class="ch-value">Madurai, Tamil Nadu</div><div class="ch-note">Sessions are online. Open to the world.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="rr">
+            <div class="form-card" id="formCard">
+              <div id="formBody">
+                <h3 style="font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:900;letter-spacing:-.02em;margin-bottom:.3rem">Send us a message</h3>
+                <p style="font-size:.875rem;color:var(--ts);margin-bottom:1.5rem;line-height:1.6">We will get back to you within 24 hours.</p>
+                <div class="form-row">
+                  <div><label class="form-label" for="cName">Your Name</label><input type="text" class="form-input" id="cName" placeholder="Your name" autocomplete="name"></div>
+                  <div><label class="form-label" for="cEmail">Email</label><input type="email" class="form-input" id="cEmail" placeholder="your@email.com" autocomplete="email"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cSubject">What is this about?</label>
+                  <select class="form-select" id="cSubject">
+                    <option value="">Select a topic</option>
+                    <option value="booking">I want to book a session</option>
+                    <option value="question">I have a question about sessions</option>
+                    <option value="pricing">I want to know about pricing</option>
+                    <option value="collaboration">Collaboration or partnership</option>
+                    <option value="other">Something else</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cMessage">Your Message</label>
+                  <textarea class="form-textarea" id="cMessage" placeholder="Write your message here. No question is too small."></textarea>
+                </div>
+                <button class="form-submit" id="cSubmit" onclick="submitContact()">Send Message</button>
+                <p class="form-note">No spam. No newsletters. Just a reply from a real person.</p>
+              </div>
+              <div class="form-success" id="formSuccess">
+                <span class="s-icon">🧠</span>
+                <h3>Message received.</h3>
+                <p>We have your message and will reply within 24 hours. Keep an eye on your email inbox.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="wrap">
+        <div class="sec">
+          <div class="rv">
+            <p class="tag">Frequently asked</p>
+            <h2 class="h2">Questions we hear often.</h2>
+            <p class="sub">If your question is not here, just send us a message. We love answering questions.</p>
+          </div>
+          <div class="faq-grid" style="margin-top:3rem">
+            <div class="faq-col">
+              <div class="faq-item rv d1">
+                <button class="faq-q" onclick="toggleFaq(this)">What exactly is WAKEMIND? <span class="faq-icon">+</span></button>
+                <div class="faq-a"><p>WAKEMIND is a mind coaching platform. We do not teach school subjects. We teach people how their brain works, how to think creatively, logically, and how to use both sides of the mind together.</p></div>
+              </div>
+              <div class="faq-item rv d2">
+                <button class="faq-q" onclick="toggleFaq(this)">Who are the sessions for? <span class="faq-icon">+</span></button>
+                <div class="faq-a"><p>Anyone who feels there is more inside them. Students, professionals, creatives, overthinkers, logical minds wanting more imagination, anyone who wants to think better and more clearly.</p></div>
+              </div>
+              <div class="faq-item rv d3">
+                <button class="faq-q" onclick="toggleFaq(this)">Do I need any background or qualification? <span class="faq-icon">+</span></button>
+                <div class="faq-a"><p>None at all. You do not need to be educated in any specific area. All you need is curiosity and a willingness to think. That is it.</p></div>
+              </div>
+              <div class="faq-item rv d4">
+                <button class="faq-q" onclick="toggleFaq(this)">How is this different from normal tutoring? <span class="faq-icon">+</span></button>
+                <div class="faq-a"><p>Completely different. Tutoring teaches you content, facts, formulas, answers. WAKEMIND teaches you the process of thinking itself. We do not fill your brain with information. We show you how to use the brain you already have.</p></div>
+              </div>
+              <div class="faq-item rv d5">
+                <button class="faq-q" onclick="toggleFaq(this)">Is the first session really free? <span class="faq-icon">+</span></button>
+                <div class="faq-a"><p>Yes. Completely free. No hidden charges, no pressure to continue. It is our way of letting you experience what a session feels like before any commitment.</p></div>
+              </div>
+            </div>
+            <div class="faq-col">
+              <div class="faq-item rv d1">
+                <button class="faq-q" onclick="toggleFaq(this)">How long is each session? <span class="faq-icon">+</span></button>
+                <div class="faq-a"><p>The Discovery session is 60 minutes. The Deep Mind session is 90 minutes. The Mind Journey Pack has 5 sessions of 90 minutes each. All sessions are online via video call.</p></div>
+              </div>
+              <div class="faq-item rv d2">
+                <button class="faq-q" onclick="toggleFaq(this)">What happens in the first session? <span class="faq-icon">+</span></button>
+                <div class="faq-a"><p>We map your thinking style. We ask questions, listen carefully, and show you something about how your specific brain works that you never noticed before. It is always a surprise.</p></div>
+              </div>
+              <div class="faq-item rv d3">
+                <button class="faq-q" onclick="toggleFaq(this)">Can I do sessions from anywhere? <span class="faq-icon">+</span></button>
+                <div class="faq-a"><p>Yes. All sessions are fully online. You just need a phone or laptop, a quiet place, and a stable internet connection. We are based in Madurai but work with people across India and beyond.</p></div>
+              </div>
+              <div class="faq-item rv d4">
+                <button class="faq-q" onclick="toggleFaq(this)">What if I want to cancel or reschedule? <span class="faq-icon">+</span></button>
+                <div class="faq-a"><p>No problem at all. Just send us a WhatsApp message at least 12 hours before your session and we will reschedule at no extra charge.</p></div>
+              </div>
+              <div class="faq-item rv d5">
+                <button class="faq-q" onclick="toggleFaq(this)">How do I pay for sessions? <span class="faq-icon">+</span></button>
+                <div class="faq-a"><p>After booking and confirming your session, we will send you a payment link via WhatsApp or email. We accept UPI, bank transfer, and all major payment methods.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="fi">
+      <span class="fl">WAKEMIND</span>
+      <div class="fls"><a href="index.html">Home</a><a href="about.html">About</a><a href="sessions.html">Sessions</a><a href="blog.html">Insights</a><a href="contact.html">Contact</a></div>
+      <span class="fc">2026 WAKEMIND. Madurai.</span>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    const html=document.documentElement,saved=localStorage.getItem('wm-theme')||'dark';
+    html.setAttribute('data-theme',saved);document.getElementById('ti').textContent=saved==='dark'?'☀':'☾';
+    document.getElementById('tt').addEventListener('click',()=>{const t=html.getAttribute('data-theme')==='dark'?'light':'dark';html.setAttribute('data-theme',t);document.getElementById('ti').textContent=t==='dark'?'☀':'☾';localStorage.setItem('wm-theme',t)});
+    const nav=document.getElementById('nav'),pb=document.getElementById('pb'),btt=document.getElementById('btt');
+    window.addEventListener('scroll',()=>{nav.classList.toggle('sc',scrollY>50);btt.classList.toggle('v',scrollY>400);pb.style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+    btt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+    const hbg=document.getElementById('hbg'),mm=document.getElementById('mm');
+    hbg.addEventListener('click',()=>{const o=mm.classList.toggle('op');hbg.classList.toggle('op',o)});
+    mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('op');hbg.classList.remove('op')}));
+    const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target)}})},{threshold:0.1});
+    document.querySelectorAll('.rv,.rl,.rr').forEach(el=>obs.observe(el));
+
+    function toggleFaq(btn){
+      const item=btn.closest('.faq-item');
+      const wasOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    }
+
+    function submitContact(){
+      const name=document.getElementById('cName').value.trim();
+      const email=document.getElementById('cEmail').value.trim();
+      const subject=document.getElementById('cSubject').value;
+      const message=document.getElementById('cMessage').value.trim();
+      if(!name){alert('Please enter your name.');return}
+      if(!email||!email.includes('@')){alert('Please enter a valid email.');return}
+      if(!subject){alert('Please select a topic.');return}
+      if(!message){alert('Please write your message.');return}
+      const btn=document.getElementById('cSubmit');
+      btn.disabled=true;btn.textContent='Sending...';
+      const msgs=JSON.parse(localStorage.getItem('wm-messages')||'[]');
+      msgs.push({name,email,subject,message,date:new Date().toISOString()});
+      localStorage.setItem('wm-messages', JSON.stringify(msgs));
+      setTimeout(()=>{
+        document.getElementById('contactFormInner').style.display='none';
+        document.getElementById('contactSuccess').style.display='block';
+      }, 800);
+    }
+  </script>
+</body>
+</html>

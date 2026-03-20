@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WAKEMIND Sessions and Pricing. One free session to start. No pressure, no scripts. Just you and your mind.">
+  <meta name="robots" content="index, follow">
+  <title>Sessions and Pricing - WAKEMIND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--t:background-color 0.4s ease,color 0.4s ease,border-color 0.4s ease}
+    [data-theme="dark"]{--bg:#070710;--bg2:#0e0e1a;--card:#12121f;--cardh:#17172a;--tp:#f0f0f8;--ts:rgba(240,240,248,0.55);--tm:rgba(240,240,248,0.3);--b:rgba(255,255,255,0.07);--bh:rgba(255,255,255,0.15);--blue:#6366f1;--pink:#ec4899;--pur:#a855f7;--grn:#10b981;--amb:#f59e0b;--nav:rgba(7,7,16,0.88);--sh:0 8px 40px rgba(0,0,0,0.4)}
+    [data-theme="light"]{--bg:#fafaf8;--bg2:#f0ede8;--card:#fff;--cardh:#f8f6f2;--tp:#0f0f1a;--ts:rgba(15,15,26,0.6);--tm:rgba(15,15,26,0.35);--b:rgba(15,15,26,0.08);--bh:rgba(15,15,26,0.18);--blue:#4f46e5;--pink:#db2777;--pur:#9333ea;--grn:#059669;--amb:#d97706;--nav:rgba(250,250,248,0.92);--sh:0 8px 40px rgba(0,0,0,0.08)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;font-size:16px}@media(max-width:1024px){html{font-size:15px}}@media(max-width:768px){html{font-size:14px}}
+    body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--tp);overflow-x:hidden;transition:var(--t);line-height:1.7}
+    a{text-decoration:none;color:inherit}ul{list-style:none}button{cursor:pointer;border:none;background:none;font-family:inherit}
+    .pb{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,var(--blue),var(--pur),var(--pink));z-index:2000;transition:width .1s linear}
+    .btt{position:fixed;bottom:2rem;right:2rem;width:42px;height:42px;border-radius:50%;background:var(--tp);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1rem;opacity:0;transform:translateY(20px);transition:all .3s;z-index:500;box-shadow:var(--sh)}
+    .btt.v{opacity:1;transform:translateY(0)}.btt:hover{transform:translateY(-3px)}
+    .wa{position:fixed;bottom:2rem;left:2rem;z-index:500;width:50px;height:50px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.35);transition:transform .3s}
+    .wa:hover{transform:scale(1.1)}.wa svg{width:26px;height:26px;fill:#fff}
+    nav.top{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.1rem 4rem;background:var(--nav);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;transition:var(--t);flex-direction:row;flex-wrap:nowrap;gap:1rem;height:64px}
+    nav.top.sc{padding-top:.75rem;padding-bottom:.75rem}
+    .logo{font-family:'Unbounded',sans-serif;font-size:1.1rem;font-weight:900;background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent}
+    .nl{display:flex;flex-direction:row;flex-wrap:nowrap;gap:1.8rem;align-items:center;flex-shrink:0}.nl a{font-size:.875rem;font-weight:500;color:var(--ts);transition:color .2s;position:relative}
+    .nl a::after{display:none}
+    .nl a:hover{color:var(--tp)}.nl a.act{color:var(--tp)}
+    .nr{display:flex;align-items:center;gap:1rem}
+    .tt{width:38px;height:38px;border-radius:50%;border:1px solid var(--b);background:var(--card);color:var(--ts);display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:all .3s}
+    .tt:hover{color:var(--tp);transform:rotate(20deg)}
+    .bnav{padding:.55rem 1.3rem;background:var(--tp);color:var(--bg);border-radius:100px;font-size:.875rem;font-weight:600;transition:transform .2s}.bnav:hover{transform:scale(1.04)}
+    .hbg{display:none;flex-direction:column;gap:5px;padding:4px}
+    .hbg span{display:block;width:22px;height:2px;background:var(--tp);border-radius:2px;transition:all .3s}
+    .hbg.op span:nth-child(1){transform:translateY(7px) rotate(45deg)}.hbg.op span:nth-child(2){opacity:0}.hbg.op span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .mm{display:none;position:fixed;top:60px;left:0;right:0;background:var(--nav);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);padding:1.5rem 2rem;z-index:999;flex-direction:column;gap:1rem}
+    .mm.op{display:flex}.mm a{font-size:1rem;color:var(--ts);padding:.4rem 0;border-bottom:1px solid var(--b)}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 4rem}
+    .sec{padding:6rem 0}
+    .tag{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--tm);display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem}
+    .tag::before{content:'';display:inline-block;width:20px;height:1px;background:var(--tm)}
+    .h2{font-family:'Unbounded',sans-serif;font-size:clamp(1.6rem,3vw,2.8rem);font-weight:900;line-height:1.1;letter-spacing:-.03em;margin-bottom:1.2rem}
+    .sub{font-size:.9375rem;color:var(--ts);line-height:1.8;max-width:55ch}
+    .rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:translateY(0)}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+    .bp{display:inline-flex;align-items:center;padding:.8rem 1.8rem;background:var(--tp);color:var(--bg);border-radius:100px;font-size:.9375rem;font-weight:600;transition:transform .2s,box-shadow .2s}
+    .bp:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+    .bo{display:inline-flex;align-items:center;padding:.8rem 1.8rem;border:1px solid var(--bh);color:var(--ts);border-radius:100px;font-size:.9375rem;font-weight:500;transition:all .2s}
+    .bo:hover{border-color:var(--tp);color:var(--tp)}
+
+    .hero{padding:9rem 0 5rem;text-align:center;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 30% 60%,rgba(99,102,241,.07),transparent 50%),radial-gradient(ellipse at 70% 30%,rgba(236,72,153,.06),transparent 50%);pointer-events:none}
+    .htag{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--tm);display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.5rem}
+    .hero h1{font-family:'Unbounded',sans-serif;font-size:clamp(2rem,5vw,4rem);font-weight:900;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.2rem}
+    .hero h1 span{background:linear-gradient(90deg,var(--blue),var(--pur));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent}
+    .hero p{font-size:.9375rem;color:var(--ts);line-height:1.8;max-width:55ch;margin:0 auto 2.5rem}
+    .badges{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+    .badge{display:flex;align-items:center;gap:.5rem;padding:.45rem 1rem;border:1px solid var(--b);border-radius:100px;background:var(--card);font-size:.8125rem;color:var(--ts)}
+    .badge em{color:var(--grn);font-style:normal;font-size:.75rem}
+
+    .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+    .sc{background:var(--card);border:1px solid var(--b);border-radius:20px;padding:2rem;transition:all .3s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+    .sc:hover{border-color:var(--bh);transform:translateY(-5px);box-shadow:var(--sh)}
+    .sc.ft{border-color:rgba(99,102,241,.3);background:linear-gradient(135deg,rgba(99,102,241,.06),var(--card))}
+    .sc.ft::before{content:'Most Popular';position:absolute;top:1rem;right:1rem;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .65rem;border-radius:100px;background:rgba(99,102,241,.15);color:var(--blue)}
+    .si{font-size:2rem;margin-bottom:1.2rem;display:block}
+    .sc h3{font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.5rem}
+    .sdur{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pur);margin-bottom:1rem}
+    .sc p{font-size:.875rem;color:var(--ts);line-height:1.7;margin-bottom:1.5rem}
+    .sf{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem;flex:1}
+    .sf-item{display:flex;align-items:center;gap:.6rem;font-size:.8125rem;color:var(--ts)}
+    .sf-item::before{content:'✓';color:var(--grn);font-weight:700;flex-shrink:0}
+    .sp{font-family:'Unbounded',sans-serif;font-size:1.5rem;font-weight:900;letter-spacing:-.03em;margin-bottom:.3rem}
+    .spn{font-size:.8125rem;color:var(--tm);margin-bottom:1.2rem}
+    .bs{display:block;text-align:center;padding:.75rem;border-radius:10px;font-size:.875rem;font-weight:600;transition:all .2s}
+    .bsp{background:var(--tp);color:var(--bg)}.bsp:hover{opacity:.88;transform:translateY(-1px)}
+    .bso{border:1px solid var(--bh);color:var(--ts)}.bso:hover{border-color:var(--tp);color:var(--tp)}
+
+    .hs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--b);border:1px solid var(--b);border-radius:16px;overflow:hidden;margin-top:3rem}
+    .hst{background:var(--card);padding:2rem 1.5rem}
+    .hsn{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tm);margin-bottom:1rem}
+    .hst h3{font-family:'Unbounded',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:-.01em;margin-bottom:.6rem}
+    .hst p{font-size:.875rem;color:var(--ts);line-height:1.65}
+
+    .ct{width:100%;border-collapse:collapse;margin-top:2rem}
+    .ct th{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tm);padding:1rem 1.2rem;text-align:left;border-bottom:1px solid var(--b)}
+    .ct th:not(:first-child){text-align:center}
+    .ct td{padding:.9rem 1.2rem;border-bottom:1px solid var(--b);font-size:.875rem;color:var(--ts)}
+    .ct td:not(:first-child){text-align:center}
+    .ct tr:last-child td{border-bottom:none}
+    .ct tr:hover td{background:var(--cardh)}
+    .ck{color:var(--grn);font-weight:700}.cx{color:var(--tm)}
+    .ch{background:rgba(99,102,241,.04)}
+
+    .fq{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}
+    .fi{background:var(--card);border:1px solid var(--b);border-radius:14px;padding:1.5rem;transition:border-color .2s}
+    .fi:hover{border-color:var(--bh)}
+    .fi h4{font-size:.9375rem;font-weight:600;margin-bottom:.5rem}
+    .fi p{font-size:.875rem;color:var(--ts);line-height:1.65}
+
+    .cta{text-align:center;position:relative;overflow:hidden}
+    .cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 60%,rgba(99,102,241,.06),transparent 50%),radial-gradient(ellipse at 80% 40%,rgba(236,72,153,.05),transparent 50%);pointer-events:none}
+    .cta h2{font-family:'Unbounded',sans-serif;font-size:clamp(1.6rem,3vw,2.8rem);font-weight:900;letter-spacing:-.03em;margin-bottom:1rem}
+    .cta p{font-size:.9375rem;color:var(--ts);margin-bottom:2rem;line-height:1.75;max-width:55ch;margin-left:auto;margin-right:auto}
+    .ctab{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+    footer{border-top:1px solid var(--b);background:var(--bg2)}
+    .fi2{max-width:1100px;margin:0 auto;padding:3rem 4rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+    .fl{font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:900;background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent}
+    .fls{display:flex;gap:1.5rem;flex-wrap:wrap}
+    .fls a{font-size:.875rem;color:var(--tm);transition:color .2s}.fls a:hover{color:var(--tp)}
+    .fc{font-size:.8125rem;color:var(--tm)}
+
+    @media(max-width:1024px){.wrap{padding:0 2rem}.sg{grid-template-columns:1fr 1fr}.hs{grid-template-columns:repeat(2,1fr)}.fq{grid-template-columns:1fr}}
+    @media(max-width:768px){nav.top{padding:1rem 1.5rem}.nl,.bnav{display:none}.hbg{display:flex}.wrap{padding:0 1.5rem}.sec{padding:4rem 0}.hero{padding:7rem 0 3rem}.sg{grid-template-columns:1fr}.hs{grid-template-columns:1fr}.ct{font-size:.8rem}.fi2{flex-direction:column;padding:2rem 1.5rem;text-align:center}.fls{justify-content:center}}
+  </style>
+</head>
+<body>
+  <div class="pb" id="pb"></div>
+  <button class="btt" id="btt" aria-label="Back to top">↑</button>
+  <a href="https://wa.me/919876543210" target="_blank" class="wa" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <nav class="top" id="nav">
+    <a href="index.html" class="logo">WAKEMIND</a>
+    <ul class="nl" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="sessions.html" class="act">Sessions</a></li>
+      <li><a href="blog.html">Insights</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nr">
+      <button class="tt" id="tt"><span id="ti">☀</span></button>
+      <a href="index.html#book" class="bnav">Book Free</a>
+      <button class="hbg" id="hbg"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <nav class="mm" id="mm">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="sessions.html">Sessions</a>
+    <a href="blog.html">Insights</a>
+    <a href="contact.html">Contact</a>
+    <a href="index.html#book">Book Free Session</a>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="rv">
+          <p class="htag">Sessions and Pricing</p>
+          <h1>One session can change<br>how you <span>think forever.</span></h1>
+          <p>Choose the session that feels right for where you are. Your first one is always free. No scripts, no pressure, no one-size-fits-all.</p>
+          <div class="badges">
+            <div class="badge"><em>●</em> First session free</div>
+            <div class="badge"><em>●</em> Online via video call</div>
+            <div class="badge"><em>●</em> No commitment needed</div>
+            <div class="badge"><em>●</em> Reply within 24 hours</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section style="border-top:1px solid var(--b)">
+      <div class="wrap">
+        <div class="sec">
+          <div class="rv"><p class="tag">What we offer</p><h2 class="h2">Pick your session.</h2><p class="sub">Every session is live, one-on-one, and built entirely around how your specific brain works. Nothing is pre-recorded. Nothing is scripted.</p></div>
+          <div class="sg">
+            <div class="sc rv d1">
+              <span class="si">🔍</span>
+              <h3>Discovery Session</h3>
+              <div class="sdur">60 minutes · Free</div>
+              <p>Your very first session. We map your thinking style, understand how your brain naturally operates, and show you something about yourself you never knew.</p>
+              <div class="sf">
+                <div class="sf-item">Brain style mapping</div>
+                <div class="sf-item">Identify your thinking blocks</div>
+                <div class="sf-item">Personalised next steps</div>
+                <div class="sf-item">No obligation to continue</div>
+              </div>
+              <div class="sp">Free</div>
+              <div class="spn">Your first session, always.</div>
+              <a href="index.html#book" class="bs bso">Book Now</a>
+            </div>
+            <div class="sc ft rv d2">
+              <span class="si">⚡</span>
+              <h3>Deep Mind Session</h3>
+              <div class="sdur">90 minutes · Most popular</div>
+              <p>A focused deep look into one specific area of your thinking. Creative blocks, logical gaps, overthinking, decision making, we go all the way in.</p>
+              <div class="sf">
+                <div class="sf-item">Single focused topic</div>
+                <div class="sf-item">Practical tools you use today</div>
+                <div class="sf-item">Session recording shared</div>
+                <div class="sf-item">Follow-up notes included</div>
+              </div>
+              <div class="sp">₹799</div>
+              <div class="spn">Per session. No subscription.</div>
+              <a href="index.html#book" class="bs bsp">Book Now</a>
+            </div>
+            <div class="sc rv d3">
+              <span class="si">🌊</span>
+              <h3>Mind Journey Pack</h3>
+              <div class="sdur">5 sessions · Best value</div>
+              <p>A complete 5-session process that systematically wakes up both sides of your brain. Logical thinking, creative thinking, and using both together as one.</p>
+              <div class="sf">
+                <div class="sf-item">Full brain methodology</div>
+                <div class="sf-item">Weekly progress tracking</div>
+                <div class="sf-item">All recordings included</div>
+                <div class="sf-item">WhatsApp support between sessions</div>
+                <div class="sf-item">Personalised mind map at end</div>
+              </div>
+              <div class="sp">₹2,999</div>
+              <div class="spn">5 sessions. Save ₹1,000.</div>
+              <a href="index.html#book" class="bs bso">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-top:1px solid var(--b);background:var(--bg2)">
+      <div class="wrap">
+        <div class="sec">
+          <div class="rv"><p class="tag">The process</p><h2 class="h2">What actually happens.</h2><p class="sub">From the moment you book to the moment you notice a change in how you think, here is exactly what the process looks like.</p></div>
+          <div class="hs">
+            <div class="hst rv d1"><div class="hsn">Step 01</div><h3>You fill the form</h3><p>Tell us a little about yourself. Takes under 2 minutes.</p></div>
+            <div class="hst rv d2"><div class="hsn">Step 02</div><h3>We confirm within 24h</h3><p>We reply with your session time via email or WhatsApp.</p></div>
+            <div class="hst rv d3"><div class="hsn">Step 03</div><h3>The session happens</h3><p>Live, one-on-one, online. No scripts. A real conversation built around your mind.</p></div>
+            <div class="hst rv d4"><div class="hsn">Step 04</div><h3>You notice a change</h3><p>You leave with a real tool and something about yourself you never knew before.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-top:1px solid var(--b)">
+      <div class="wrap">
+        <div class="sec">
+          <div class="rv"><p class="tag">Compare plans</p><h2 class="h2">What is included.</h2></div>
+          <div style="overflow-x:auto" class="rv">
+            <table class="ct">
+              <thead><tr><th>Feature</th><th>Discovery</th><th class="ch">Deep Mind</th><th>Mind Journey</th></tr></thead>
+              <tbody>
+                <tr><td>Live one-on-one session</td><td><span class="ck">✓</span></td><td class="ch"><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+                <tr><td>Brain style mapping</td><td><span class="ck">✓</span></td><td class="ch"><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+                <tr><td>Session recording</td><td><span class="cx">—</span></td><td class="ch"><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+                <tr><td>Follow-up notes</td><td><span class="cx">—</span></td><td class="ch"><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+                <tr><td>WhatsApp support</td><td><span class="cx">—</span></td><td class="ch"><span class="cx">—</span></td><td><span class="ck">✓</span></td></tr>
+                <tr><td>Progress tracking</td><td><span class="cx">—</span></td><td class="ch"><span class="cx">—</span></td><td><span class="ck">✓</span></td></tr>
+                <tr><td>Personalised mind map</td><td><span class="cx">—</span></td><td class="ch"><span class="cx">—</span></td><td><span class="ck">✓</span></td></tr>
+                <tr><td>Sessions</td><td>1</td><td class="ch">1</td><td>5</td></tr>
+                <tr><td>Price</td><td>Free</td><td class="ch">₹799</td><td>₹2,999</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-top:1px solid var(--b);background:var(--bg2)">
+      <div class="wrap">
+        <div class="sec">
+          <div class="rv"><p class="tag">Quick answers</p><h2 class="h2">Common questions.</h2></div>
+          <div class="fq">
+            <div class="fi rv d1"><h4>Do I need any preparation?</h4><p>Nothing at all. Just show up with an open mind and a quiet space. We handle everything from there.</p></div>
+            <div class="fi rv d2"><h4>Which session should I pick?</h4><p>Start with the free Discovery session. After that you will know exactly what you need next.</p></div>
+            <div class="fi rv d3"><h4>Are sessions available on weekends?</h4><p>Yes. We accommodate weekdays, evenings, and weekends. Just mention your preferred time when booking.</p></div>
+            <div class="fi rv d4"><h4>Can I reschedule?</h4><p>Yes, up to 12 hours before the session. Send us a WhatsApp message and we will sort it out.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" style="border-top:1px solid var(--b)">
+      <div class="wrap">
+        <div class="sec rv">
+          <p class="tag" style="justify-content:center"><span></span>Ready to begin</p>
+          <h2>Your first session is free.<br>No reason to wait.</h2>
+          <p>Book in under 2 minutes. We reply within 24 hours. The only thing you have to lose is the feeling of being stuck.</p>
+          <div class="ctab">
+            <a href="index.html#book" class="bp">Book My Free Session</a>
+            <a href="contact.html" class="bo">Ask a Question First</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="fi2">
+      <span class="fl">WAKEMIND</span>
+      <div class="fls"><a href="index.html">Home</a><a href="about.html">About</a><a href="sessions.html">Sessions</a><a href="blog.html">Insights</a><a href="contact.html">Contact</a></div>
+      <span class="fc">2026 WAKEMIND. Madurai.</span>
+    </div>
+  </footer>
+
+  <script>
+    const html=document.documentElement,saved=localStorage.getItem('wm-theme')||'dark';
+    html.setAttribute('data-theme',saved);document.getElementById('ti').textContent=saved==='dark'?'☀':'☾';
+    document.getElementById('tt').addEventListener('click',()=>{const t=html.getAttribute('data-theme')==='dark'?'light':'dark';html.setAttribute('data-theme',t);document.getElementById('ti').textContent=t==='dark'?'☀':'☾';localStorage.setItem('wm-theme',t)});
+    const nav=document.getElementById('nav'),pb=document.getElementById('pb'),btt=document.getElementById('btt');
+    window.addEventListener('scroll',()=>{nav.classList.toggle('sc',scrollY>50);btt.classList.toggle('v',scrollY>400);pb.style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+    btt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+    const hbg=document.getElementById('hbg'),mm=document.getElementById('mm');
+    hbg.addEventListener('click',()=>{const o=mm.classList.toggle('op');hbg.classList.toggle('op',o)});
+    mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('op');hbg.classList.remove('op')}));
+    const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target)}})},{threshold:0.1});
+    document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>

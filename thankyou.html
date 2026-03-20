@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Session Booked — WAKEMIND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --transition-theme: background-color 0.4s ease, color 0.4s ease; }
+    [data-theme="dark"] {
+      --bg: #070710; --bg-card: #12121f; --bg-secondary: #0e0e1a;
+      --text-primary: #f0f0f8; --text-secondary: rgba(240,240,248,0.55); --text-muted: rgba(240,240,248,0.3);
+      --border: rgba(255,255,255,0.07); --border-hover: rgba(255,255,255,0.15);
+      --accent-blue: #6366f1; --accent-pink: #ec4899; --accent-purple: #a855f7; --accent-green: #10b981;
+      --nav-bg: rgba(7,7,16,0.88); --shadow: 0 8px 40px rgba(0,0,0,0.4);
+    }
+    [data-theme="light"] {
+      --bg: #fafaf8; --bg-card: #ffffff; --bg-secondary: #f0ede8;
+      --text-primary: #0f0f1a; --text-secondary: rgba(15,15,26,0.6); --text-muted: rgba(15,15,26,0.35);
+      --border: rgba(15,15,26,0.08); --border-hover: rgba(15,15,26,0.18);
+      --accent-blue: #4f46e5; --accent-pink: #db2777; --accent-purple: #9333ea; --accent-green: #059669;
+      --nav-bg: rgba(250,250,248,0.9); --shadow: 0 8px 40px rgba(0,0,0,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    @media (max-width: 768px) { html { font-size: 14px; } }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg); color: var(--text-primary);
+      min-height: 100vh; display: flex; flex-direction: column;
+      transition: var(--transition-theme);
+    }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* NAV */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 4rem; height: 64px;
+      background: var(--nav-bg); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: row; flex-wrap: nowrap;
+      align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .nav-logo {
+      font-family: 'Unbounded', sans-serif; font-size: 1.1rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; color: transparent; flex-shrink: 0;
+    }
+    .theme-toggle {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; transition: all 0.3s;
+    }
+    .theme-toggle:hover { color: var(--text-primary); border-color: var(--border-hover); }
+
+    /* MAIN */
+    main {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 8rem 2rem 4rem; position: relative; overflow: hidden;
+    }
+
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+    }
+    .orb-1 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(16,185,129,0.12), transparent 70%);
+      top: 10%; left: 15%;
+    }
+    .orb-2 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(99,102,241,0.1), transparent 70%);
+      bottom: 10%; right: 15%;
+    }
+
+    .content {
+      position: relative; z-index: 1;
+      max-width: 600px; width: 100%;
+      text-align: center;
+    }
+
+    /* Check icon */
+    .check-wrap {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: rgba(16,185,129,0.1);
+      border: 2px solid rgba(16,185,129,0.3);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 2rem;
+      animation: scaleIn 0.6s ease 0.1s forwards; opacity: 0;
+    }
+
+    .check-icon {
+      width: 36px; height: 36px;
+      stroke: var(--accent-green); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .check-icon path {
+      stroke-dasharray: 60;
+      stroke-dashoffset: 60;
+      animation: drawCheck 0.5s ease 0.7s forwards;
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .thank-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent-green); margin-bottom: 1rem;
+      animation: fadeUp 0.7s ease 0.3s forwards; opacity: 0;
+    }
+
+    h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 900; line-height: 1.1; letter-spacing: -0.03em;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.7s ease 0.45s forwards; opacity: 0;
+    }
+
+    .sub {
+      font-size: 0.9375rem; color: var(--text-secondary);
+      line-height: 1.85; margin-bottom: 3rem;
+      animation: fadeUp 0.7s ease 0.6s forwards; opacity: 0;
+    }
+
+    /* What happens next cards */
+    .next-steps {
+      display: flex; flex-direction: column; gap: 0.8rem;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.7s ease 0.75s forwards; opacity: 0;
+    }
+
+    .step-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: left;
+      transition: border-color 0.2s;
+    }
+    .step-item:hover { border-color: var(--border-hover); }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem; letter-spacing: 0.1em;
+      color: var(--accent-blue);
+      background: rgba(99,102,241,0.1);
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 0.1rem;
+    }
+
+    .step-item h4 {
+      font-size: 0.9375rem; font-weight: 600; margin-bottom: 0.2rem;
+    }
+    .step-item p {
+      font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6;
+    }
+
+    /* CTA buttons */
+    .cta-btns {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.7s ease 0.9s forwards; opacity: 0;
+    }
+
+    .btn-primary {
+      padding: 0.75rem 1.8rem;
+      background: var(--text-primary); color: var(--bg);
+      border-radius: 100px; font-size: 0.9375rem; font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+    .btn-outline {
+      padding: 0.75rem 1.8rem;
+      border: 1px solid var(--border-hover); color: var(--text-secondary);
+      border-radius: 100px; font-size: 0.9375rem; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--text-primary); color: var(--text-primary); }
+
+    .share-prompt {
+      margin-top: 2.5rem;
+      font-size: 0.8125rem; color: var(--text-muted);
+      animation: fadeUp 0.7s ease 1.05s forwards; opacity: 0;
+    }
+    .share-prompt a {
+      color: var(--accent-blue);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem;
+      font-size: 0.8125rem; color: var(--text-muted);
+    }
+    .footer-logo {
+      font-family: 'Unbounded', sans-serif; font-size: 0.9rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; color: transparent;
+    }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: var(--text-muted); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    @media (max-width: 768px) {
+      .nav { padding: 0 1.5rem; }
+      footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">WAKEMIND</a>
+    <button class="theme-toggle" id="themeToggle"><span id="themeIcon">☀</span></button>
+  </nav>
+
+  <main>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="content">
+
+      <div class="check-wrap" aria-hidden="true">
+        <svg class="check-icon" viewBox="0 0 24 24">
+          <path d="M4 12.5L9 17.5L20 7"/>
+        </svg>
+      </div>
+
+      <p class="thank-tag">Request received</p>
+
+      <h1>You are on your way.</h1>
+
+      <p class="sub">
+        We received your session request and will get back to you within 24 hours to confirm your time slot.
+        Check your email and WhatsApp.
+      </p>
+
+      <div class="next-steps">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <div>
+            <h4>Check your email</h4>
+            <p>We will send you a confirmation email within 24 hours with your session time and the video call link.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <div>
+            <h4>Keep WhatsApp open</h4>
+            <p>We may also reach you on WhatsApp to confirm your preferred time. Just reply when you see our message.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <div>
+            <h4>Come as you are</h4>
+            <p>No preparation needed. Just show up with an open mind and a quiet space. We handle everything from there.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-btns">
+        <a href="index.html" class="btn-primary">Back to Home</a>
+        <a href="blog.html" class="btn-outline">Read Our Insights</a>
+      </div>
+
+      <p class="share-prompt">
+        Have a friend who needs this? <a href="https://wa.me/?text=Check%20out%20WAKEMIND%20-%20wakemind.in" target="_blank" rel="noopener">Share WAKEMIND on WhatsApp</a>
+      </p>
+
+    </div>
+  </main>
+
+  <footer>
+    <span class="footer-logo">WAKEMIND</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="sessions.html">Sessions</a>
+      <a href="blog.html">Insights</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <span>2026 WAKEMIND. All rights reserved.</span>
+  </footer>
+
+  <script>
+    const html = document.documentElement;
+    const saved = localStorage.getItem('wm-theme') || 'dark';
+    html.setAttribute('data-theme', saved);
+    document.getElementById('themeIcon').textContent = saved === 'dark' ? '☀' : '☾';
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', t);
+      document.getElementById('themeIcon').textContent = t === 'dark' ? '☀' : '☾';
+      localStorage.setItem('wm-theme', t);
+    });
+  </script>
+</body>
+</html>
